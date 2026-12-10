@@ -24,6 +24,16 @@ import { ElEfectoOverview } from './videos/el-efecto-overview';
 import { OVERVIEW_DURATION } from './videos/el-efecto-overview/subtitles';
 import { LaParadojaDelAvion } from './videos/la-paradoja-del-avion';
 import { AVION_DURATION } from './videos/la-paradoja-del-avion/subtitles';
+import { ElHombreQueVendioLaTorreEiffel } from './videos/el-hombre-que-vendio-la-torre-eiffel';
+import { EIFFEL_DURATION } from './videos/el-hombre-que-vendio-la-torre-eiffel/subtitles';
+import { SobrevivioADosBombasAtomicas } from './videos/sobrevivio-a-dos-bombas-atomicas';
+import { YAMAGUCHI_DURATION } from './videos/sobrevivio-a-dos-bombas-atomicas/subtitles';
+import { ElEspiaQueEnganoAHitler } from './videos/el-espia-que-engano-a-hitler';
+import { GARBO_DURATION } from './videos/el-espia-que-engano-a-hitler/subtitles';
+import { LaGuerraDeLosEmus } from './videos/la-guerra-de-los-emus';
+import { EMU_DURATION } from './videos/la-guerra-de-los-emus/subtitles';
+import { GanoLaLoteria14Veces } from './videos/gano-la-loteria-14-veces';
+import { MANDEL_DURATION } from './videos/gano-la-loteria-14-veces/subtitles';
 import { BoilerplateTemplate } from './videos/_boilerplate-template';
 import { WardrobeShowcase } from './videos/_wardrobe-showcase';
 
@@ -54,6 +64,13 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LaExponencialDeLaIa" component={LaExponencialDeLaIa} durationInFrames={EXPONENCIAL_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
       <Composition id="ElEfectoOverview" component={ElEfectoOverview} durationInFrames={OVERVIEW_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
       <Composition id="LaParadojaDelAvion" component={LaParadojaDelAvion} durationInFrames={AVION_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+
+      {/* v7 Turbo Dynamic Batch (Low Skip-Rate, 14–18 Cuts, Word-Synced Punches & SFX) */}
+      <Composition id="ElHombreQueVendioLaTorreEiffel" component={ElHombreQueVendioLaTorreEiffel} durationInFrames={EIFFEL_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+      <Composition id="SobrevivioADosBombasAtomicas" component={SobrevivioADosBombasAtomicas} durationInFrames={YAMAGUCHI_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+      <Composition id="ElEspiaQueEnganoAHitler" component={ElEspiaQueEnganoAHitler} durationInFrames={GARBO_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+      <Composition id="LaGuerraDeLosEmus" component={LaGuerraDeLosEmus} durationInFrames={EMU_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+      <Composition id="GanoLaLoteria14Veces" component={GanoLaLoteria14Veces} durationInFrames={MANDEL_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
 
       {/* Studio Utilities */}
       <Composition id="WardrobeShowcase" component={WardrobeShowcase} durationInFrames={1} fps={30} width={VIEW_W} height={VIEW_H} />

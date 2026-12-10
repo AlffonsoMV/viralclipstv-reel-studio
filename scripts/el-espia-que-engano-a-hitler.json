@@ -1,0 +1,24 @@
+{
+  "slug": "el-espia-que-engano-a-hitler",
+  "title": "El Espía Español que Engañó a Hitler",
+  "constPrefix": "GARBO",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "musicMood": "turbo",
+  "segments": [
+    { "id": "hook", "sfx": "boom", "text": "Un español engañó a Hitler con veintisiete espías... que no existían.", "highlights": ["español", "Hitler", "veintisiete", "existían"], "pauseAfterMs": 90 },
+    { "id": "who", "text": "Se llamaba Juan Pujol. Quería espiar para los británicos... pero lo rechazaron una y otra vez.", "highlights": ["Juan", "Pujol", "británicos", "rechazaron"], "pauseAfterMs": 80 },
+    { "id": "nazis", "text": "Así que hizo algo absurdo: se ofreció a los nazis.", "highlights": ["absurdo", "nazis"], "pauseAfterMs": 80 },
+    { "id": "lisbon", "text": "Les dijo que vivía en Londres. En realidad, estaba en Lisboa.", "highlights": ["Londres", "Lisboa"], "pauseAfterMs": 80 },
+    { "id": "reports", "text": "Se inventaba los informes con una guía turística, mapas y noticiarios de cine.", "highlights": ["inventaba", "guía", "turística"], "pauseAfterMs": 80 },
+    { "id": "network", "text": "Y para dar más peso, se inventó una red de espías. Uno a uno. Hasta veintisiete.", "highlights": ["red", "espías", "veintisiete"], "pauseAfterMs": 80 },
+    { "id": "salaries", "text": "Los alemanes les pagaban un sueldo a todos. A gente que no existía.", "highlights": ["sueldo", "no", "existía"], "pauseAfterMs": 80 },
+    { "id": "mi5", "text": "Cuando los británicos lo descubrieron, lo ficharon al instante.", "highlights": ["ficharon", "instante"], "pauseAfterMs": 80 },
+    { "id": "dday", "sfx": "boom", "text": "Junio de 1944. Día D. Pujol avisa a Hitler: «Normandía es una distracción. El ataque de verdad será en Calais».", "highlights": ["Día", "D", "Normandía", "distracción", "Calais"], "pauseAfterMs": 90 },
+    { "id": "twist", "sfx": "riser", "text": "Hitler le cree. Y deja divisiones enteras esperando en Calais durante semanas.", "highlights": ["cree", "divisiones", "semanas"], "pauseAfterMs": 90 },
+    { "id": "medals", "text": "Resultado: Alemania le dio la Cruz de Hierro... y Reino Unido, una medalla del Rey.", "highlights": ["Cruz", "Hierro", "medalla", "Rey"], "pauseAfterMs": 80 },
+    { "id": "both", "text": "Condecorado por los dos bandos de la misma guerra.", "highlights": ["dos", "bandos"], "pauseAfterMs": 90 },
+    { "id": "kicker", "sfx": "boom", "text": "Y para rematar, fingió su propia muerte y desapareció en Venezuela. ¿El mejor espía de la historia?", "highlights": ["fingió", "muerte", "Venezuela", "mejor", "espía"], "pauseAfterMs": 120 }
+  ]
+}

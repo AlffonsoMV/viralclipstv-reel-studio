@@ -1,0 +1,24 @@
+{
+  "slug": "gano-la-loteria-14-veces",
+  "title": "El Hombre que Ganó la Lotería 14 Veces",
+  "constPrefix": "MANDEL",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "musicMood": "turbo",
+  "segments": [
+    { "id": "hook", "sfx": "boom", "text": "Este hombre ganó la lotería catorce veces... y no fue suerte. Fueron matemáticas.", "highlights": ["lotería", "catorce", "veces", "matemáticas"], "pauseAfterMs": 90 },
+    { "id": "who", "text": "Stefan Mandel, economista rumano. Bajo el comunismo, gana una miseria.", "highlights": ["Stefan", "Mandel", "miseria"], "pauseAfterMs": 80 },
+    { "id": "flaw", "text": "Y descubre un fallo: si compras todas las combinaciones posibles, ganas seguro.", "highlights": ["fallo", "todas", "combinaciones", "seguro"], "pauseAfterMs": 80 },
+    { "id": "rule", "text": "La clave: elegir sorteos donde el bote vale mucho más que comprar todos los boletos.", "highlights": ["clave", "bote", "todos"], "pauseAfterMs": 80 },
+    { "id": "romania", "sfx": "boom", "text": "Gana en Rumanía, emigra a Australia y monta un fondo con cientos de inversores.", "highlights": ["Rumanía", "Australia", "inversores"], "pauseAfterMs": 80 },
+    { "id": "streak", "text": "Y gana. Y vuelve a ganar. Una y otra vez.", "highlights": ["gana", "ganar"], "pauseAfterMs": 80 },
+    { "id": "virginia", "text": "En 1992 va a por el golpe final: la lotería de Virginia, en Estados Unidos.", "highlights": ["1992", "golpe", "Virginia"], "pauseAfterMs": 80 },
+    { "id": "numbers", "text": "Siete millones de combinaciones. A un dólar cada una. Bote: veintisiete millones.", "highlights": ["Siete", "millones", "dólar", "veintisiete"], "pauseAfterMs": 80 },
+    { "id": "warehouse", "text": "Imprime millones de boletos en un almacén y su equipo los compra en tiendas de todo el estado.", "highlights": ["millones", "almacén", "tiendas"], "pauseAfterMs": 80 },
+    { "id": "twist", "sfx": "riser", "text": "No le da tiempo a comprarlos todos... pero da igual. El boleto ganador es suyo.", "highlights": ["tiempo", "igual", "ganador", "suyo"], "pauseAfterMs": 90 },
+    { "id": "jackpot", "sfx": "boom", "text": "Veintisiete millones de dólares.", "highlights": ["Veintisiete", "millones"], "pauseAfterMs": 80 },
+    { "id": "rules", "text": "Después de eso, las loterías cambiaron sus reglas para que nadie pudiera repetirlo.", "highlights": ["cambiaron", "reglas", "nadie"], "pauseAfterMs": 90 },
+    { "id": "kicker", "sfx": "boom", "text": "Hoy vive tranquilo en una isla del Pacífico. ¿Trampa... o genialidad?", "highlights": ["isla", "Pacífico", "Trampa", "genialidad"], "pauseAfterMs": 120 }
+  ]
+}

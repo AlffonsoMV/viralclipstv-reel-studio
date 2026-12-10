@@ -1,0 +1,23 @@
+{
+  "slug": "la-guerra-de-los-emus",
+  "title": "La Guerra que Australia Perdió Contra Unos Pájaros",
+  "constPrefix": "EMU",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "musicMood": "comedy",
+  "segments": [
+    { "id": "hook", "sfx": "boom", "text": "En 1932, el ejército de Australia le declaró la guerra a unos pájaros... y perdió.", "highlights": ["1932", "ejército", "guerra", "pájaros", "perdió"], "pauseAfterMs": 90 },
+    { "id": "invasion", "text": "Veinte mil emús estaban arrasando los campos de trigo del oeste australiano.", "highlights": ["Veinte", "mil", "emús", "trigo"], "pauseAfterMs": 80 },
+    { "id": "farmers", "text": "Los granjeros, muchos de ellos veteranos de guerra, pidieron ayuda al gobierno.", "highlights": ["granjeros", "veteranos", "ayuda"], "pauseAfterMs": 80 },
+    { "id": "army", "sfx": "boom", "text": "Y el gobierno envió... al ejército. Con ametralladoras.", "highlights": ["ejército", "ametralladoras"], "pauseAfterMs": 80 },
+    { "id": "major", "text": "Al mando, el Mayor Meredith: dos ametralladoras y diez mil balas.", "highlights": ["Meredith", "dos", "diez", "mil", "balas"], "pauseAfterMs": 80 },
+    { "id": "try1", "text": "Primer intento: los emús se dispersan en todas direcciones. Casi ningún impacto.", "highlights": ["Primer", "dispersan", "ningún"], "pauseAfterMs": 80 },
+    { "id": "try2", "text": "Segundo intento: emboscada junto a una presa. La ametralladora se atasca.", "highlights": ["Segundo", "emboscada", "atasca"], "pauseAfterMs": 80 },
+    { "id": "try3", "text": "Tercer intento: la montan en un camión. Pero los emús corren a cincuenta por hora... y el camión no puede seguirles.", "highlights": ["Tercer", "camión", "cincuenta", "hora"], "pauseAfterMs": 80 },
+    { "id": "twist", "sfx": "riser", "text": "Tras casi diez mil balas, el ejército se retira. Diez balas por cada emú.", "highlights": ["retira", "Diez", "balas", "emú"], "pauseAfterMs": 90 },
+    { "id": "quote", "text": "El propio Meredith lo admitió:", "highlights": ["Meredith"], "pauseAfterMs": 60 },
+    { "id": "quote2", "text": "«Con un ejército que aguantara las balas como estos pájaros, venceríamos a cualquiera».", "highlights": ["aguantara", "balas", "cualquiera"], "pauseAfterMs": 90 },
+    { "id": "kicker", "sfx": "boom", "text": "La prensa la llamó la Gran Guerra del Emú. Y ganaron los emús. ¿Equipo emú o equipo ejército?", "highlights": ["Gran", "Guerra", "Emú", "ganaron", "emús"], "pauseAfterMs": 120 }
+  ]
+}

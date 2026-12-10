@@ -1,0 +1,25 @@
+{
+  "slug": "el-hombre-que-vendio-la-torre-eiffel",
+  "title": "El Hombre que Vendió la Torre Eiffel",
+  "constPrefix": "EIFFEL",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "musicMood": "heist",
+  "segments": [
+    { "id": "hook", "sfx": "boom", "text": "Este hombre vendió la Torre Eiffel... y el comprador jamás se atrevió a denunciarlo.", "highlights": ["vendió", "Torre", "Eiffel", "jamás"], "pauseAfterMs": 90 },
+    { "id": "paris", "text": "París, 1925. La torre está oxidada y mantenerla cuesta una fortuna.", "highlights": ["1925", "oxidada", "fortuna"], "pauseAfterMs": 80 },
+    { "id": "idea", "text": "Victor Lustig lo lee en el periódico... y tiene una idea absurda.", "highlights": ["Victor", "Lustig", "absurda"], "pauseAfterMs": 80 },
+    { "id": "fake", "text": "Falsifica papeles del gobierno y cita a seis chatarreros en un hotel de lujo.", "highlights": ["Falsifica", "seis", "chatarreros"], "pauseAfterMs": 80 },
+    { "id": "pitch", "text": "Les susurra: «El Estado va a desmontar la torre. Siete mil toneladas de hierro. Al mejor postor».", "highlights": ["desmontar", "Siete", "mil", "toneladas"], "pauseAfterMs": 80 },
+    { "id": "poisson", "text": "Uno de ellos, André Poisson, se lo traga entero.", "highlights": ["André", "Poisson", "traga"], "pauseAfterMs": 80 },
+    { "id": "bribe", "text": "Paga la torre... y encima le da un soborno para asegurarse el trato.", "highlights": ["Paga", "soborno"], "pauseAfterMs": 80 },
+    { "id": "escape", "text": "Lustig huye a Viena con una maleta llena de dinero.", "highlights": ["huye", "Viena", "maleta"], "pauseAfterMs": 80 },
+    { "id": "twist", "sfx": "riser", "text": "Pero Poisson nunca lo denuncia. Le daba demasiada vergüenza.", "highlights": ["nunca", "vergüenza"], "pauseAfterMs": 90 },
+    { "id": "again", "text": "Así que Lustig vuelve a París... e intenta venderla otra vez.", "highlights": ["vuelve", "otra", "vez"], "pauseAfterMs": 80 },
+    { "id": "capone", "sfx": "boom", "text": "Años después, se la jugó al mismísimo Al Capone.", "highlights": ["Al", "Capone"], "pauseAfterMs": 80 },
+    { "id": "safe", "text": "Le pidió cincuenta mil dólares, los guardó dos meses en una caja fuerte... y se los devolvió intactos.", "highlights": ["cincuenta", "mil", "devolvió", "intactos"], "pauseAfterMs": 80 },
+    { "id": "reward", "text": "Capone quedó tan impresionado por su honradez, que le regaló cinco mil.", "highlights": ["honradez", "regaló", "cinco", "mil"], "pauseAfterMs": 90 },
+    { "id": "kicker", "sfx": "boom", "text": "En su certificado de defunción, su profesión era: vendedor. ¿Genio o villano?", "highlights": ["vendedor", "Genio", "villano"], "pauseAfterMs": 120 }
+  ]
+}

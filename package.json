@@ -19,6 +19,11 @@
     "render:exponencial": "remotion render src/index.ts LaExponencialDeLaIa out/la_exponencial_de_la_ia.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:overview": "remotion render src/index.ts ElEfectoOverview out/el_efecto_overview.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:avion": "remotion render src/index.ts LaParadojaDelAvion out/la_paradoja_del_avion.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:eiffel": "remotion render src/index.ts ElHombreQueVendioLaTorreEiffel renders/el_hombre_que_vendio_la_torre_eiffel.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:yamaguchi": "remotion render src/index.ts SobrevivioADosBombasAtomicas renders/sobrevivio_a_dos_bombas_atomicas.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:garbo": "remotion render src/index.ts ElEspiaQueEnganoAHitler renders/el_espia_que_engano_a_hitler.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:emus": "remotion render src/index.ts LaGuerraDeLosEmus renders/la_guerra_de_los_emus.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:mandel": "remotion render src/index.ts GanoLaLoteria14Veces renders/gano_la_loteria_14_veces.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -142,6 +142,8 @@ export interface CharacterPose {
 export interface SubtitleWord {
   text: string;
   highlight?: boolean;
+  /** Exact frame the narrator starts this word (karaoke-style TurboSubtitles) */
+  startFrame?: number;
 }
 
 export interface SubtitleCue {

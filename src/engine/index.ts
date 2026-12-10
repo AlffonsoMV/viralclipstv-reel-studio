@@ -19,3 +19,5 @@ export * from './physics/Cloth';
 export * from './physics/Fluid';
 export * from './physics/Hair';
 export * from './physics/Atmosphere';
+export * from './Turbo';
+

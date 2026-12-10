@@ -37,6 +37,210 @@ def normalize_word(w: str) -> str:
     return re.sub(r"[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ$€%]", "", w).lower()
 
 
+# ---------------------------------------------------------------------------
+# v7 TURBO additions: punctuation recovery, numpy music beds with drums and
+# per-cut SFX (whoosh / boom / riser) so every scene change *sounds* like one.
+# ---------------------------------------------------------------------------
+TURBO_MOODS = {"turbo", "tension", "comedy", "heist"}
+
+
+def recover_punctuation(seg_words: List[Dict[str, Any]], text: str) -> None:
+    """Edge-TTS WordBoundary text drops punctuation. Re-align each spoken word with
+    the original script token to recover trailing punctuation (for cue breaking) and
+    a clean display form (keeps ¿?¡!«» but drops , . … : ;)."""
+    tokens = text.split()
+    j = 0
+    for w in seg_words:
+        nw = normalize_word(w["text"])
+        found = -1
+        for k in range(j, min(len(tokens), j + 5)):
+            if normalize_word(tokens[k]) == nw and nw:
+                found = k
+                break
+        if found >= 0:
+            tok = tokens[found]
+            j = found + 1
+        else:
+            tok = w["text"]
+        w["punct"] = tok[-1] if tok and tok[-1] in ".,!?…:;»" else ""
+        if tok.endswith("...") or tok.endswith("…"):
+            w["punct"] = "…"
+        display = re.sub(r"(\.\.\.|…|[.,:;])+(?=[»!?]*$)", "", tok)
+        display = re.sub(r"[.,:;]+$", "", display)
+        w["display"] = display or w["text"]
+
+
+def _np_music_bed(duration_s: float, mood: str, beat_times: List[float]):
+    import numpy as np
+
+    sr = SAMPLE_RATE
+    n = int(sr * duration_s)
+    t_all = np.arange(n) / sr
+    L = np.zeros(n)
+    R = np.zeros(n)
+
+    def nf(m):
+        return 440.0 * (2.0 ** ((m - 69) / 12.0))
+
+    if mood == "tension":
+        bpm, prog = 96.0, [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 56]]
+    elif mood == "comedy":
+        bpm, prog = 124.0, [[60, 64, 67, 72], [57, 60, 64, 69], [62, 65, 69, 74], [55, 59, 62, 67]]
+    elif mood == "heist":
+        bpm, prog = 118.0, [[50, 53, 57, 60], [46, 50, 53, 58], [48, 52, 55, 58], [45, 49, 52, 57]]
+    else:  # turbo
+        bpm, prog = 126.0, [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]]
+
+    beat = 60.0 / bpm
+    bar = beat * 4
+    rng = np.random.default_rng(7)
+
+    def add(sig, start_s, gain_l=1.0, gain_r=1.0):
+        s0 = int(start_s * sr)
+        if s0 >= n:
+            return
+        e = min(n, s0 + len(sig))
+        L[s0:e] += sig[: e - s0] * gain_l
+        R[s0:e] += sig[: e - s0] * gain_r
+
+    # Drum one-shots
+    kt = np.arange(int(0.42 * sr)) / sr
+    kick = np.sin(2 * np.pi * (45 * kt + (110 / 18.0) * (1 - np.exp(-18 * kt)))) * np.exp(-7.5 * kt)
+    ht = np.arange(int(0.06 * sr)) / sr
+    hat = np.diff(rng.standard_normal(len(ht) + 1)) * np.exp(-70 * ht) * 0.35
+    st = np.arange(int(0.22 * sr)) / sr
+    snare = (rng.standard_normal(len(st)) * 0.55 + np.sin(2 * np.pi * 190 * st) * 0.6) * np.exp(-18 * st)
+
+    n_beats = int(duration_s / beat) + 1
+    for b in range(n_beats):
+        tb = b * beat
+        if mood == "tension":
+            # Heartbeat: double kick every beat-pair
+            if b % 2 == 0:
+                add(kick * 0.55, tb)
+                add(kick * 0.35, tb + beat * 0.32)
+        else:
+            add(kick * (0.62 if mood != "comedy" else 0.45), tb)
+            add(hat * 0.9, tb + beat * 0.5, 0.8, 1.0)
+            if mood in ("turbo", "heist"):
+                add(hat * 0.45, tb + beat * 0.25, 1.0, 0.7)
+                add(hat * 0.45, tb + beat * 0.75, 1.0, 0.7)
+            if b % 2 == 1:
+                add(snare * (0.32 if mood != "comedy" else 0.22), tb)
+
+    # Bass + pad + plucks per bar
+    n_bars = int(duration_s / bar) + 1
+    for bi in range(n_bars):
+        chord = prog[bi % len(prog)]
+        t0 = bi * bar
+        bl = int(bar * sr)
+        tt = np.arange(bl) / sr
+        # Pad
+        pad = np.zeros(bl)
+        for m in chord[1:]:
+            f = nf(m)
+            pad += np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.003 * tt)
+        env = np.minimum(1, tt / 0.25) * np.minimum(1, (bar - tt) / 0.2)
+        add(pad * env * (0.022 if mood != "tension" else 0.03), t0, 0.9, 1.0)
+        # Bass: 8th-note pulse (tension: whole notes)
+        bf = nf(chord[0] - 12)
+        steps = 8 if mood != "tension" else 2
+        sl = bar / steps
+        for s in range(steps):
+            st_ = np.arange(int(sl * sr)) / sr
+            saw = 2 * ((bf * st_) % 1.0) - 1
+            sig = (np.sin(2 * np.pi * bf * st_) * 0.7 + saw * 0.18) * np.exp(-4.0 * st_ / sl)
+            add(sig * 0.13, t0 + s * sl)
+        # Plucky arpeggio for comedy / heist
+        if mood in ("comedy", "heist"):
+            for s in range(8):
+                m = chord[(s % 3) + 1] + 12
+                pt = np.arange(int(0.22 * sr)) / sr
+                pl = np.sin(2 * np.pi * nf(m) * pt) * np.exp(-14 * pt)
+                add(pl * 0.05, t0 + s * (bar / 8), 0.7 if s % 2 else 1.0, 1.0 if s % 2 else 0.7)
+
+    fade = int(0.8 * sr)
+    L[-fade:] *= np.linspace(1, 0, fade)
+    R[-fade:] *= np.linspace(1, 0, fade)
+    # Short fade-in so frame 0 hits hard but clean
+    fi = int(0.02 * sr)
+    L[:fi] *= np.linspace(0, 1, fi)
+    R[:fi] *= np.linspace(0, 1, fi)
+    return np.stack([L, R], axis=1)
+
+
+def _np_sfx_track(duration_s: float, cues: List[Tuple[float, str]]):
+    """Synthesize transition SFX: whoosh (default), boom (impact), riser (build into boom)."""
+    import numpy as np
+
+    sr = SAMPLE_RATE
+    n = int(sr * duration_s)
+    out = np.zeros((n, 2))
+    rng = np.random.default_rng(11)
+
+    def place(sig_l, sig_r, start_s):
+        s0 = int(start_s * sr)
+        if s0 < 0:
+            sig_l, sig_r = sig_l[-s0:], sig_r[-s0:]
+            s0 = 0
+        e = min(n, s0 + len(sig_l))
+        if e <= s0:
+            return
+        out[s0:e, 0] += sig_l[: e - s0]
+        out[s0:e, 1] += sig_r[: e - s0]
+
+    def lowpass(x, a):
+        y = np.zeros_like(x)
+        acc = 0.0
+        for i in range(len(x)):
+            acc += a * (x[i] - acc)
+            y[i] = acc
+        return y
+
+    for (t, kind) in cues:
+        if kind == "none":
+            continue
+        if kind in ("whoosh", "riser"):
+            d = 0.34 if kind == "whoosh" else 1.25
+            ln = int(d * sr)
+            tt = np.arange(ln) / sr
+            noise = rng.standard_normal(ln)
+            # Sweep: cheap band emphasis via difference of two lowpasses with moving cutoff
+            hp = noise - lowpass(noise, 0.08)
+            if kind == "whoosh":
+                env = np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 2
+                sig = lowpass(hp, 0.35) * env * 0.33
+                pan = np.linspace(-0.8, 0.8, ln)
+                place(sig * (1 - pan) * 0.6, sig * (1 + pan) * 0.6, t - d * 0.55)
+            else:
+                env = (tt / d) ** 2.2
+                tone = np.sin(2 * np.pi * (200 * tt + 500 * tt * tt / d)) * 0.08
+                sig = (lowpass(hp, 0.25) * 0.28 + tone) * env
+                place(sig, sig, t - d)
+                kind = "boom"  # riser resolves into a boom
+        if kind == "boom":
+            d = 1.1
+            ln = int(d * sr)
+            tt = np.arange(ln) / sr
+            sub = np.sin(2 * np.pi * (38 * tt + (90 / 9.0) * (1 - np.exp(-9 * tt)))) * np.exp(-3.2 * tt)
+            crack = rng.standard_normal(ln) * np.exp(-30 * tt) * 0.35
+            sig = (sub * 0.75 + lowpass(crack, 0.3)) * 0.85
+            place(sig, sig, t - 0.01)
+    return out
+
+
+def _write_np_wav(path: str, data) -> None:
+    import numpy as np
+
+    data = np.clip(data, -0.98, 0.98)
+    pcm = (data * 32767).astype("<i2")
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+        wf.writeframes(pcm.tobytes())
+
+
 async def synth_segment_tts(
     text: str, voice: str, rate: str, pitch: str, out_mp3: str
 ) -> Tuple[float, List[Dict[str, Any]]]:
@@ -169,12 +373,18 @@ def generate_music_bed_wav(duration_s: float, mood: str, beat_times: List[float]
 
 
 def build_subtitle_cues(
-    all_words: List[Dict[str, Any]], max_words_per_cue: int = 4
+    all_words: List[Dict[str, Any]], max_words_per_cue: int = 4, max_chars: int = 28
 ) -> List[Dict[str, Any]]:
-    """Group word-level timestamps into snappy 2-4 word viral subtitle cues."""
+    """Group word-level timestamps into snappy 2-4 word viral subtitle cues.
+    Breaks on beat changes and on recovered punctuation (sentence ends always,
+    commas when the chunk already has 2+ words)."""
     cues: List[Dict[str, Any]] = []
     i = 0
     n = len(all_words)
+
+    def disp(w: Dict[str, Any]) -> str:
+        return w.get("display", w["text"])
+
     while i < n:
         chunk = [all_words[i]]
         i += 1
@@ -182,36 +392,34 @@ def build_subtitle_cues(
             # Break on beat change or strong punctuation
             if all_words[i]["beat"] != chunk[-1]["beat"]:
                 break
-            if chunk[-1]["text"].endswith((".", "!", "?", ":")):
+            p = chunk[-1].get("punct", "")
+            if p in (".", "!", "?", ":", "…", "»") or chunk[-1]["text"].endswith((".", "!", "?", ":")):
+                break
+            if p in (",", ";") and len(chunk) >= 2:
                 break
             # Keep total character length readable on 720px mobile width
-            curr_len = sum(len(w["text"]) + 1 for w in chunk) + len(all_words[i]["text"])
-            if curr_len > 28 and len(chunk) >= 2:
+            curr_len = sum(len(disp(w)) + 1 for w in chunk) + len(disp(all_words[i]))
+            if curr_len > max_chars and len(chunk) >= 2:
                 break
             chunk.append(all_words[i])
             i += 1
 
         start_f = max(0, int(round(chunk[0]["start"] * FPS)))
         end_f = max(start_f + 4, int(round(chunk[-1]["end"] * FPS)) + 2)
-        cues.append(
-            {
-                "startFrame": start_f,
-                "endFrame": end_f,
-                "words": [
-                    (
-                        {"text": w["text"], "highlight": True}
-                        if w["highlight"]
-                        else {"text": w["text"]}
-                    )
-                    for w in chunk
-                ],
-            }
-        )
+        words = []
+        for w in chunk:
+            entry: Dict[str, Any] = {"text": disp(w)}
+            if w["highlight"]:
+                entry["highlight"] = True
+            entry["startFrame"] = max(0, int(round(w["start"] * FPS)))
+            words.append(entry)
+        cues.append({"startFrame": start_f, "endFrame": end_f, "words": words})
 
-    # Prevent frame overlap between consecutive cues
+    # Prevent frame overlap between consecutive cues; also bridge tiny gaps (<8f)
     for idx in range(len(cues) - 1):
-        if cues[idx]["endFrame"] >= cues[idx + 1]["startFrame"]:
-            cues[idx]["endFrame"] = max(cues[idx]["startFrame"] + 2, cues[idx + 1]["startFrame"] - 1)
+        nxt = cues[idx + 1]["startFrame"]
+        if cues[idx]["endFrame"] >= nxt or nxt - cues[idx]["endFrame"] < 8:
+            cues[idx]["endFrame"] = max(cues[idx]["startFrame"] + 2, nxt - 1)
     return cues
 
 
@@ -274,6 +482,9 @@ async def run_pipeline(config_path: str) -> None:
         concat_entries.append(f"file '{lead_wav}'")
         cursor_s = 0.15
 
+        sfx_cues: List[Tuple[float, str]] = []
+        trim_edges: bool = bool(cfg.get("trimSilence", music_mood in TURBO_MOODS))
+
         for idx, seg in enumerate(segments):
             beat_id = seg["id"]
             text = seg["text"]
@@ -283,22 +494,35 @@ async def run_pipeline(config_path: str) -> None:
             seg_mp3 = tmp / f"seg_{idx:02d}.mp3"
             seg_wav = tmp / f"seg_{idx:02d}.wav"
             dur_s, seg_words = await synth_segment_tts(text, voice, rate, pitch, str(seg_mp3))
+            recover_punctuation(seg_words, text)
 
-            # Convert segment MP3 to uniform 44.1kHz stereo WAV
-            subprocess.run(
-                ["ffmpeg", "-y", "-i", str(seg_mp3), "-ar", str(SAMPLE_RATE), "-ac", "2", str(seg_wav)],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
+            # Convert segment MP3 to uniform 44.1kHz stereo WAV (optionally trimming TTS dead air)
+            lead_trim = 0.0
+            ff = ["ffmpeg", "-y"]
+            if trim_edges and seg_words:
+                lead_trim = max(0.0, seg_words[0]["start"] - 0.04)
+                tail_keep = min(dur_s, seg_words[-1]["end"] + 0.12)
+                ff += ["-ss", f"{lead_trim:.3f}", "-t", f"{max(0.1, tail_keep - lead_trim):.3f}"]
+            ff += ["-i", str(seg_mp3), "-ar", str(SAMPLE_RATE), "-ac", "2", str(seg_wav)]
+            subprocess.run(ff, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if trim_edges and seg_words:
+                with wave.open(str(seg_wav), "rb") as wf:
+                    dur_s = wf.getnframes() / float(wf.getframerate())
+                for w in seg_words:
+                    w["start"] -= lead_trim
+                    w["end"] -= lead_trim
             concat_entries.append(f"file '{seg_wav}'")
 
             beat_start_s = cursor_s
             beat_times.append(beat_start_s)
+            if idx > 0 or seg.get("sfx"):
+                sfx_cues.append((beat_start_s, seg.get("sfx", "whoosh")))
             for w in seg_words:
                 all_words.append(
                     {
                         "text": w["text"],
+                        "display": w.get("display", w["text"]),
+                        "punct": w.get("punct", ""),
                         "start": cursor_s + w["start"],
                         "end": cursor_s + w["end"],
                         "highlight": normalize_word(w["text"]) in highlights,
@@ -357,22 +581,34 @@ async def run_pipeline(config_path: str) -> None:
 
         # Synthesize matching background music bed
         music_wav = tmp / "music.wav"
-        generate_music_bed_wav(cursor_s, music_mood, beat_times, str(music_wav))
-
-        # Mix: crisp broadcast voice EQ/compression + subtle ducked music bed -> AAC .m4a
-        filter_complex = (
-            "[0:a]highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-16dB:ratio=3:attack=5:release=60,volume=1.35[v];"
-            "[1:a]volume=0.42[m];"
-            "[v][m]amix=inputs=2:duration=first:dropout_transition=1,alimiter=limit=0.94[out]"
-        )
+        if music_mood in TURBO_MOODS:
+            _write_np_wav(str(music_wav), _np_music_bed(cursor_s, music_mood, beat_times))
+            sfx_wav = tmp / "sfx.wav"
+            _write_np_wav(str(sfx_wav), _np_sfx_track(cursor_s, sfx_cues))
+            music_gain = float(cfg.get("musicGain", 0.55))
+            sfx_gain = float(cfg.get("sfxGain", 0.85))
+            filter_complex = (
+                "[0:a]highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-16dB:ratio=3:attack=5:release=60,volume=1.35,asplit=2[v][vk];"
+                f"[1:a]volume={music_gain}[mraw];"
+                "[mraw][vk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=280[m];"
+                f"[2:a]volume={sfx_gain}[s];"
+                "[v][m][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.94[out]"
+            )
+            inputs = ["-i", str(voice_full), "-i", str(music_wav), "-i", str(sfx_wav)]
+        else:
+            generate_music_bed_wav(cursor_s, music_mood, beat_times, str(music_wav))
+            # Mix: crisp broadcast voice EQ/compression + subtle ducked music bed -> AAC .m4a
+            filter_complex = (
+                "[0:a]highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-16dB:ratio=3:attack=5:release=60,volume=1.35[v];"
+                "[1:a]volume=0.42[m];"
+                "[v][m]amix=inputs=2:duration=first:dropout_transition=1,alimiter=limit=0.94[out]"
+            )
+            inputs = ["-i", str(voice_full), "-i", str(music_wav)]
         subprocess.run(
             [
                 "ffmpeg",
                 "-y",
-                "-i",
-                str(voice_full),
-                "-i",
-                str(music_wav),
+                *inputs,
                 "-filter_complex",
                 filter_complex,
                 "-map",
@@ -389,7 +625,10 @@ async def run_pipeline(config_path: str) -> None:
         )
 
     total_frames = int(math.ceil(cursor_s * FPS))
-    cues = build_subtitle_cues(all_words, max_words_per_cue=4)
+    if music_mood in TURBO_MOODS:
+        cues = build_subtitle_cues(all_words, max_words_per_cue=3, max_chars=22)
+    else:
+        cues = build_subtitle_cues(all_words, max_words_per_cue=4)
     write_subtitles_ts(out_ts, const_prefix, title, cues, beats, total_frames)
 
     print(f"✓ Generated voiceover+music: {out_audio} ({cursor_s:.2f}s / {total_frames} frames)")

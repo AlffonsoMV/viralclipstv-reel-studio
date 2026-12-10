@@ -1,0 +1,24 @@
+{
+  "slug": "sobrevivio-a-dos-bombas-atomicas",
+  "title": "Sobrevivió a las Dos Bombas Atómicas",
+  "constPrefix": "YAMAGUCHI",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+10%",
+  "pitch": "+0Hz",
+  "musicMood": "tension",
+  "segments": [
+    { "id": "hook", "sfx": "boom", "text": "Este hombre sobrevivió a una bomba atómica... y tres días después, sobrevivió a otra.", "highlights": ["bomba", "atómica", "tres", "días", "otra"], "pauseAfterMs": 90 },
+    { "id": "who", "text": "Se llamaba Tsutomu Yamaguchi. Ingeniero naval de Mitsubishi.", "highlights": ["Tsutomu", "Yamaguchi", "Mitsubishi"], "pauseAfterMs": 80 },
+    { "id": "trip", "text": "Agosto de 1945. Está de viaje de trabajo en Hiroshima.", "highlights": ["1945", "Hiroshima"], "pauseAfterMs": 80 },
+    { "id": "flash1", "sfx": "boom", "text": "A las ocho y cuarto, un destello blanco ilumina el cielo.", "highlights": ["ocho", "cuarto", "destello", "blanco"], "pauseAfterMs": 80 },
+    { "id": "injury", "text": "Está a solo tres kilómetros. Le revienta los tímpanos y le quema medio cuerpo.", "highlights": ["tres", "kilómetros", "tímpanos", "quema"], "pauseAfterMs": 80 },
+    { "id": "train", "text": "Aun así, pasa la noche en un refugio y coge un tren de vuelta a casa.", "highlights": ["refugio", "tren", "casa"], "pauseAfterMs": 80 },
+    { "id": "home", "sfx": "boom", "text": "¿Y dónde vivía? En Nagasaki.", "highlights": ["Nagasaki"], "pauseAfterMs": 110 },
+    { "id": "office", "text": "El 9 de agosto, lleno de vendas, vuelve a la oficina y se lo cuenta a su jefe.", "highlights": ["9", "agosto", "vendas", "jefe"], "pauseAfterMs": 80 },
+    { "id": "crazy", "text": "«Una sola bomba destruyó una ciudad entera». Su jefe le dice que está loco.", "highlights": ["sola", "bomba", "ciudad", "loco"], "pauseAfterMs": 80 },
+    { "id": "twist", "sfx": "riser", "text": "Y justo en ese momento... otro destello blanco entra por la ventana.", "highlights": ["otro", "destello", "ventana"], "pauseAfterMs": 100 },
+    { "id": "again", "text": "Otra vez a tres kilómetros. Y otra vez, sobrevive.", "highlights": ["Otra", "vez", "sobrevive"], "pauseAfterMs": 80 },
+    { "id": "record", "text": "Japón tardó sesenta y cuatro años en reconocerlo oficialmente: el único superviviente de las dos bombas.", "highlights": ["sesenta", "cuatro", "único", "dos", "bombas"], "pauseAfterMs": 90 },
+    { "id": "kicker", "sfx": "boom", "text": "Murió en 2010, con noventa y tres años. ¿Suerte... o destino?", "highlights": ["noventa", "tres", "Suerte", "destino"], "pauseAfterMs": 120 }
+  ]
+}

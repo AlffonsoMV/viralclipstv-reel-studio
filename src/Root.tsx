@@ -18,6 +18,12 @@ import { LaGuerraDe38Minutos } from './videos/la-guerra-de-38-minutos';
 import { GUERRA_DURATION } from './videos/la-guerra-de-38-minutos/subtitles';
 import { GoogleYElRsi } from './videos/google-y-el-rsi';
 import { RSI_DURATION } from './videos/google-y-el-rsi/subtitles';
+import { LaExponencialDeLaIa } from './videos/la-exponencial-de-la-ia';
+import { EXPONENCIAL_DURATION } from './videos/la-exponencial-de-la-ia/subtitles';
+import { ElEfectoOverview } from './videos/el-efecto-overview';
+import { OVERVIEW_DURATION } from './videos/el-efecto-overview/subtitles';
+import { LaParadojaDelAvion } from './videos/la-paradoja-del-avion';
+import { AVION_DURATION } from './videos/la-paradoja-del-avion/subtitles';
 import { BoilerplateTemplate } from './videos/_boilerplate-template';
 import { WardrobeShowcase } from './videos/_wardrobe-showcase';
 
@@ -43,6 +49,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ElTrucoDeRockefeller" component={ElTrucoDeRockefeller} durationInFrames={ROCKEFELLER_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
       <Composition id="LaGuerraDe38Minutos" component={LaGuerraDe38Minutos} durationInFrames={GUERRA_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
       <Composition id="GoogleYElRsi" component={GoogleYElRsi} durationInFrames={RSI_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+
+      {/* High-Substance & Mystery Batch (10th Rendered MP4 Milestone on GitHub!) */}
+      <Composition id="LaExponencialDeLaIa" component={LaExponencialDeLaIa} durationInFrames={EXPONENCIAL_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+      <Composition id="ElEfectoOverview" component={ElEfectoOverview} durationInFrames={OVERVIEW_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
+      <Composition id="LaParadojaDelAvion" component={LaParadojaDelAvion} durationInFrames={AVION_DURATION} fps={30} width={VIEW_W} height={VIEW_H} defaultProps={DEFAULT_PROPS} />
 
       {/* Studio Utilities */}
       <Composition id="WardrobeShowcase" component={WardrobeShowcase} durationInFrames={1} fps={30} width={VIEW_W} height={VIEW_H} />

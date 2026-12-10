@@ -16,6 +16,9 @@
     "render:rockefeller": "remotion render src/index.ts ElTrucoDeRockefeller out/el_truco_de_rockefeller.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:guerra": "remotion render src/index.ts LaGuerraDe38Minutos out/la_guerra_de_38_minutos.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:rsi": "remotion render src/index.ts GoogleYElRsi out/google_y_el_rsi.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:exponencial": "remotion render src/index.ts LaExponencialDeLaIa out/la_exponencial_de_la_ia.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:overview": "remotion render src/index.ts ElEfectoOverview out/el_efecto_overview.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:avion": "remotion render src/index.ts LaParadojaDelAvion out/la_paradoja_del_avion.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

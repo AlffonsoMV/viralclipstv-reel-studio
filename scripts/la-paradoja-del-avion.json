@@ -1,0 +1,41 @@
+{
+  "slug": "la-paradoja-del-avion",
+  "title": "El Error Matemático Que Salvó Miles de Vidas",
+  "constPrefix": "AVION",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+13%",
+  "pitch": "+1Hz",
+  "musicMood": "industrial",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "En la Segunda Guerra Mundial, los militares iban a blindar las zonas con más balazos de sus aviones... hasta que un matemático los detuvo en seco.",
+      "highlights": ["blindar", "balazos", "aviones", "matemático", "detuvo"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "data",
+      "text": "Los aviones que volvían de combate llegaban llenos de agujeros rojos en las alas y la cola. La solución parecía obvia: reforzar esas zonas.",
+      "highlights": ["agujeros", "alas", "cola", "obvia"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "twist",
+      "text": "Pero Abraham Wald dijo algo genial: «Esos aviones regresaron vivos. Los que recibieron disparos en el motor... nunca volvieron a la base».",
+      "highlights": ["Abraham", "Wald", "vivos", "motor", "nunca"],
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "result",
+      "text": "Blindaron justo las zonas donde no había ni un solo agujero, y salvaron miles de vidas. Hoy esto se llama el Sesgo de Supervivencia.",
+      "highlights": ["no", "agujero", "miles", "Sesgo", "Supervivencia"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "kicker",
+      "text": "En la vida y los negocios, los datos que no ves suelen ser los más importantes. Guárdalo.",
+      "highlights": ["datos", "importantes", "Guárdalo"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

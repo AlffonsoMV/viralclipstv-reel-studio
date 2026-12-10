@@ -1,0 +1,41 @@
+{
+  "slug": "el-efecto-overview",
+  "title": "El Efecto Perspectiva: Lo Que Ven los Astronautas",
+  "constPrefix": "OVERVIEW",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+10%",
+  "pitch": "-1Hz",
+  "musicMood": "space",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Casi todos los astronautas que ven la Tierra desde el espacio sufren un cambio mental... que la ciencia todavía intenta explicar.",
+      "highlights": ["astronautas", "Tierra", "espacio", "cambio", "mental"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "phenomenon",
+      "text": "Se llama el Efecto Perspectiva. Al mirar el planeta flotando en la oscuridad absoluta, desaparecen de golpe las fronteras, los países y las guerras.",
+      "highlights": ["Efecto", "Perspectiva", "oscuridad", "fronteras", "guerras"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "fragile",
+      "text": "Solo ves una esfera azul diminuta, protegida del vacío por una atmósfera más fina que la piel de una manzana.",
+      "highlights": ["esfera", "azul", "atmósfera", "fina", "manzana"],
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "impact",
+      "text": "Muchos astronautas confesaron que al regresar a casa ya nunca pudieron enfadarse igual. Todo lo que conocemos cabe en un punto suspendido en la nada.",
+      "highlights": ["regresar", "nunca", "punto", "nada"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "kicker",
+      "text": "Guarda este vídeo para el próximo día en que sientas que tus problemas son demasiado grandes.",
+      "highlights": ["Guarda", "problemas", "grandes"],
+      "pauseAfterMs": 160
+    }
+  ]
+}

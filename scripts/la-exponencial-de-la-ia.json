@@ -1,0 +1,41 @@
+{
+  "slug": "la-exponencial-de-la-ia",
+  "title": "La Exponencial de la IA: Rumbo a lo Desconocido",
+  "constPrefix": "EXPONENCIAL",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+8%",
+  "pitch": "-3Hz",
+  "musicMood": "space",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Hace solo un año celebrábamos que una IA aprobara matemáticas de instituto... hoy ya intenta atacar la Hipótesis de Riemann.",
+      "highlights": ["un", "año", "IA", "matemáticas", "Hipótesis", "Riemann"],
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "curve",
+      "text": "Nuestro cerebro piensa en línea recta, pero la inteligencia artificial avanza en curva vertical. En meses pasó de redactar correos... a proponer teoremas que llevan siglos sin solución.",
+      "highlights": ["curva", "vertical", "teoremas", "siglos", "solución"],
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "unknown",
+      "text": "Y aquí llega el verdadero misterio. Si en doce meses pasamos de sumar a rozar los secretos más profundos del universo... ¿qué estará descubriendo dentro de tres años?",
+      "highlights": ["misterio", "doce", "meses", "universo", "tres", "años"],
+      "pauseAfterMs": 280
+    },
+    {
+      "id": "horizon",
+      "text": "Nuevas leyes físicas, curas imposibles... o preguntas que la mente humana ni siquiera es capaz de formular.",
+      "highlights": ["leyes", "físicas", "curas", "mente", "humana"],
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "kicker",
+      "text": "Quizá ya cruzamos el punto de no retorno hacia lo desconocido. ¿A ti te emociona el futuro... o te da vértigo?",
+      "highlights": ["punto", "retorno", "desconocido", "vértigo"],
+      "pauseAfterMs": 180
+    }
+  ]
+}

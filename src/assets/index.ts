@@ -23,6 +23,7 @@ export * from './sets/EnvelopeStage';
 export * from './sets/FactoryRoom';
 export * from './sets/LectureHall';
 export * from './sets/MarketStall';
+export * from './sets/MysteryAndSubstance';
 export * from './sets/ParkSquare';
 export * from './sets/Produce';
 export * from './sets/SpaceCapsule';

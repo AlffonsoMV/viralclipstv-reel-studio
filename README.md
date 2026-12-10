@@ -2,18 +2,31 @@
 
 Programmatic, scalable 2.5D animated Reels studio built with **Remotion + React + SVG + WebGL2 RTX Shaders + Crystalline Water + Verlet Physics** featuring our signature **Polished Stickman** character style (`720×1280 @ 30fps`).
 
-## Included Production Videos
+## Playbooks de Viralidad, Skip Rate y Guiones (`docs/`)
 
-| Composition ID | Title | Duration | Output Script |
+Documentación completa (lista para creadores y agentes de IA) para replicar y escalar vídeos de alto rendimiento:
+
+- [**Análisis `@unminutodeporques` (Reward Model de Views)**](docs/ANALISIS_UNMINUTODEPORQUES.md) — Qué hace que sus vídeos lleguen a 1M–5M views y cómo lo aplicamos en `v6`.
+- [**Guía de Skip Rate Bajísimo y Retención**](docs/GUIA_SKIP_RATE_Y_RETENCION.md) — Ingeniería de los primeros 3 segundos, regla de reset visual cada 3–5s, subtítulos, audio y *Saves/Shares*.
+- [**Manual de Plots y Guiones Virales**](docs/MANUAL_PLOTS_Y_GUIONES.md) — Los 4 arquetipos ganadores, estructura exacta de 5–7 beats, plantilla JSON y flujo completo hasta el MP4.
+- [**Guía Técnica de Producción**](PRODUCTION_GUIDE.md) — Referencia técnica del motor 2.5D, shaders RTX y assets.
+
+## Included Production Videos (`renders/` — v6 Multi-Scene Kinetic)
+
+| Composition ID | Title | Style | Output Script |
 | --- | --- | --- | --- |
-| `MillonSinHablar` | *Un Millón Sin Hablar* | 71.7s (2153 frames) | `npm run render:millon` |
-| `ElTratoDelPerro` | *El Perro que Nunca Ladraba* | 30.0s (900 frames) | `npm run render:perro` |
-| `ElTrucoDeEinstein` | *El Truco de Einstein y su Chofer* | 30.0s (900 frames) | `npm run render:einstein` |
-| `ElTornilloDeDiezMil` | *El Tornillo de $10,000* (**Voiceover**) | 50.6s (1518 frames) | `npm run render:tornillo` |
-| `ElHombreDeLosPudines` | *El Truco de los 12.150 Pudines* (**Voiceover**) | 46.3s (1389 frames) | `npm run render:pudines` |
-| `ElSandwichEspacial` | *El Sándwich Prohibido en el Espacio* (**Voiceover**) | 41.7s (1252 frames) | `npm run render:sandwich` |
-| `WardrobeShowcase` | Visual 4×4 Outfit & Hat Catalog | 1 frame | — |
-| `BoilerplateTemplate` | Starter template for new Reels | 5.0s (150 frames) | — |
+| `LaExponencialDeLaIa` | *La Exponencial de la IA (Riemann)* | Kinetic Explainer | `npm run render:exponencial` |
+| `GoogleYElRsi` | *Google y el RSI (AlphaEvolve)* | Kinetic Explainer | `npm run render:rsi` |
+| `LaParadojaDelAvion` | *La Paradoja del Avión (Sesgo)* | Kinetic Explainer | `npm run render:avion` |
+| `ElEfectoOverview` | *El Efecto Overview* | Kinetic Explainer | `npm run render:overview` |
+| `ElTornilloDeDiezMil` | *El Tornillo de $10,000* | Story + Macro | `npm run render:tornillo` |
+| `ElHombreDeLosPudines` | *El Truco de los 12.150 Pudines* | Story + Macro | `npm run render:pudines` |
+| `ElSandwichEspacial` | *El Sándwich Prohibido en el Espacio* | Story + Macro | `npm run render:sandwich` |
+| `ElNegocioDeLasPiedras` | *Ganó $15M Vendiendo Piedras* | Business + Macro | `npm run render:piedras` |
+| `ElTrucoDeRockefeller` | *El Truco de Rockefeller (90%)* | Business + Macro | `npm run render:rockefeller` |
+| `LaGuerraDe38Minutos` | *La Guerra de 38 Minutos* | History + Macro | `npm run render:guerra` |
+| `WardrobeShowcase` | Visual 4×4 Outfit & Hat Catalog | Utility | — |
+| `BoilerplateTemplate` | Starter template for new Reels | Utility | — |
 
 ## Neural Spanish Voiceover + Auto-Synced Subtitles Pipeline
 

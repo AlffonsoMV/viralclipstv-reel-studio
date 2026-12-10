@@ -124,3 +124,17 @@ reel-studio/
 5. Register the `<Composition />` in `src/Root.tsx` and run `npm run typecheck`.
 
 See [`PRODUCTION_GUIDE.md`](./PRODUCTION_GUIDE.md) for full lighting recipes, character rig poses, camera choreography, and viral pacing guidelines.
+
+## 🎯 V5 Video Virality Reward Model (`reward_model/`)
+
+This repository also includes a standalone, 100% objective **Empirical-Bayes Multiple-Kernel Gaussian Process (MKL-GP) Reward Model (V5)** — complete with the pre-trained checkpoint (`reward_model/artifacts/reward_model_v5.pt`) — to score, rank, and diagnose Reels before publishing:
+
+```bash
+pip install -r reward_model/requirements.txt
+python3 reward_model/score_video.py renders/*.mp4 --language es --decompose
+```
+
+- **Quickstart & API**: [`reward_model/README.md`](./reward_model/README.md)
+- **Experiments & Evolution (V1 → V5)**: [`reward_model/docs/EXPERIMENTS_AND_EVOLUTION.md`](./reward_model/docs/EXPERIMENTS_AND_EVOLUTION.md)
+- **Empirical Virality Findings**: [`reward_model/docs/FINDINGS_AND_VIRAL_INSIGHTS.md`](./reward_model/docs/FINDINGS_AND_VIRAL_INSIGHTS.md)
+- **Studio Evaluation & Before/After Optimization**: [`reward_model/docs/VIDEO_EVALUATION_AND_OPTIMIZATION.md`](./reward_model/docs/VIDEO_EVALUATION_AND_OPTIMIZATION.md)

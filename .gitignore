@@ -4,3 +4,9 @@ dist/
 .DS_Store
 *.log
 *.zip
+__pycache__/
+*.pyc
+catboost_info/
+reward_model/data/
+reward_model/artifacts/*.npz
+reward_model/artifacts/transcripts.jsonl

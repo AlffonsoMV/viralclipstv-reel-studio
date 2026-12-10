@@ -1,0 +1,27 @@
+{
+  "name": "reel-studio",
+  "version": "2.0.0",
+  "description": "Scalable programmatic 2.5D + WebGL2 RTX animated Reels studio (Remotion + Polished Stickman Engine) for @viralclipstv",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render:millon": "remotion render src/index.ts MillonSinHablar out/millon_sin_hablar.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18",
+    "render:perro": "remotion render src/index.ts ElTratoDelPerro out/el_trato_del_perro.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18",
+    "render:einstein": "remotion render src/index.ts ElTrucoDeEinstein out/el_truco_de_einstein.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18",
+    "render:all": "npm run render:millon && npm run render:perro && npm run render:einstein",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.250",
+    "@remotion/google-fonts": "^4.0.250",
+    "@remotion/media-utils": "^4.0.250",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.250"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}

@@ -191,7 +191,7 @@ export const AirportLoungeBackdrop: React.FC<{ frame: number }> = ({ frame }) =>
       {/* VIP First-Class Gate Sign */}
       <g transform="translate(360, 175)">
         <rect x={-210} y={-34} width={420} height={68} rx={14} fill="#141828" stroke="#F8C846" strokeWidth={5.5} />
-        <text x={0} y={10} textAnchor="middle" fill="#F8C846" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={28}>
+        <text x={0} y={9} textAnchor="middle" fill="#F8C846" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={24}>
           ✈ PRIMERA CLASE · GRATIS
         </text>
       </g>

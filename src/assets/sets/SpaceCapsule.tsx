@@ -176,7 +176,7 @@ export const SpaceCapsuleBackdrop: React.FC<{
       {alarmActive && (
         <g>
           <rect x={-120} y={-100} width={960} height={1440} fill="#FF2222" opacity={0.14 * alarmPulse} />
-          <g transform="translate(360, 142)" opacity={0.78 + 0.22 * alarmPulse}>
+          <g transform="translate(360, 218)" opacity={0.78 + 0.22 * alarmPulse}>
             <rect x={-190} y={-32} width={380} height={64} rx={14} fill="#B81822" stroke="#FFE458" strokeWidth={5} />
             <text x={0} y={10} textAnchor="middle" fill="#FFFFFF" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={28}>
               ⚠ ¡ALERTA DE MIGAS! ⚠

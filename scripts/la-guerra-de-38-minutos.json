@@ -1,0 +1,41 @@
+{
+  "slug": "la-guerra-de-38-minutos",
+  "title": "La Guerra Más Corta de la Historia: 38 Minutos",
+  "constPrefix": "GUERRA",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+14%",
+  "pitch": "+1Hz",
+  "musicMood": "industrial",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Existió una guerra real entre dos países que duró exactamente treinta y ocho minutos... ¡y el perdedor pagó las balas!",
+      "highlights": ["guerra", "real", "treinta", "ocho", "minutos", "balas"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "setup",
+      "text": "En 1896, un sultán tomó el trono de Zanzíbar sin permiso del Imperio Británico y se atrincheró en su palacio.",
+      "highlights": ["1896", "sultán", "Zanzíbar", "Imperio", "Británico"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "ultimatum",
+      "text": "Londres rodeó la isla con cinco acorazados y dio un ultimátum: «Ríndase antes de las nueve de la mañana».",
+      "highlights": ["cinco", "acorazados", "ultimátum", "nueve"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "battle",
+      "text": "A las nueve en punto empezó el bombardeo. En minutos destruyeron el palacio y a las nueve treinta y ocho ondeó la bandera blanca.",
+      "highlights": ["bombardeo", "palacio", "treinta", "bandera", "blanca"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "kicker",
+      "text": "Reino Unido tuvo un solo herido... ¡y le envió la factura de la munición al gobierno de Zanzíbar! ¿Conocías esta historia?",
+      "highlights": ["factura", "munición", "Zanzíbar", "historia"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

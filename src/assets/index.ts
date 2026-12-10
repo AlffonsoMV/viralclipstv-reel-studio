@@ -17,6 +17,8 @@ export * from './props/Radio';
 export * from './props/WallClock';
 export * from './props/WaxEnvelope';
 export * from './props/AcademicProps';
+export * from './sets/AiNeuralLab';
+export * from './sets/BusinessAndGeopolitics';
 export * from './sets/EnvelopeStage';
 export * from './sets/FactoryRoom';
 export * from './sets/LectureHall';

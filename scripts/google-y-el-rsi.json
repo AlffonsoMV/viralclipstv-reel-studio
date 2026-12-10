@@ -1,0 +1,41 @@
+{
+  "slug": "google-y-el-rsi",
+  "title": "¿Google Ya Consiguió la RSI en Inteligencia Artificial?",
+  "constPrefix": "RSI",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+14%",
+  "pitch": "+2Hz",
+  "musicMood": "space",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Si una IA aprende a mejorarse a sí misma, todo cambia para siempre... y muchos creen que Google ya encendió la chispa.",
+      "highlights": ["IA", "mejorarse", "siempre", "Google", "chispa"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "whatIsRsi",
+      "text": "Esto se llama RSI: Auto-Mejora Recursiva. Una inteligencia artificial escribe código más listo, creando una versión superior... una y otra vez.",
+      "highlights": ["RSI", "Recursiva", "código", "superior"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "googleMove",
+      "text": "Con sistemas como AlphaEvolve y Gemini, Google ya usa sus propias IAs para optimizar chips, descubrir algoritmos nuevos y acelerar su propio entrenamiento.",
+      "highlights": ["AlphaEvolve", "Gemini", "Google", "chips", "algoritmos"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "explosion",
+      "text": "Todavía hay humanos en el bucle, pero si ese ciclo se vuelve autónomo, podríamos ver una explosión de inteligencia en meses, no en décadas.",
+      "highlights": ["autónomo", "explosión", "inteligencia", "meses"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "kicker",
+      "text": "¿Crees que Google ya está cerca de la RSI real o todavía falta mucho? Te leo en comentarios.",
+      "highlights": ["Google", "RSI", "comentarios"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

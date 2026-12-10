@@ -1,0 +1,41 @@
+{
+  "slug": "el-truco-de-rockefeller",
+  "title": "Cómo Rockefeller Controló el 90% del Petróleo",
+  "constPrefix": "ROCKEFELLER",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+14%",
+  "pitch": "+1Hz",
+  "musicMood": "industrial",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Rockefeller se hizo el hombre más rico de la historia con un truco brutal que hundió a todos sus rivales.",
+      "highlights": ["Rockefeller", "más", "rico", "truco", "brutal", "rivales"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "insight",
+      "text": "En vez de buscar petróleo bajo tierra, controló las refinerías... y luego hizo un pacto secreto con los trenes.",
+      "highlights": ["petróleo", "refinerías", "pacto", "secreto", "trenes"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "rebate",
+      "text": "Les garantizó envíos diarios a cambio de descuentos enormes... ¡y además cobraba comisión por cada barril que enviaba su competencia!",
+      "highlights": ["descuentos", "comisión", "cada", "barril", "competencia"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "monopoly",
+      "text": "Sus rivales quebraron uno tras otro y Rockefeller les compró las empresas. En pocos años controlaba el noventa por ciento del petróleo.",
+      "highlights": ["quebraron", "compró", "noventa", "por", "ciento"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "kicker",
+      "text": "Quien controla la distribución, controla el juego. Guárdalo si te flipan estas jugadas de negocio.",
+      "highlights": ["distribución", "juego", "Guárdalo"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

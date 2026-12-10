@@ -12,6 +12,10 @@
     "render:tornillo": "remotion render src/index.ts ElTornilloDeDiezMil out/el_tornillo_de_diez_mil.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:pudines": "remotion render src/index.ts ElHombreDeLosPudines out/el_hombre_de_los_pudines.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:sandwich": "remotion render src/index.ts ElSandwichEspacial out/el_sandwich_espacial.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:piedras": "remotion render src/index.ts ElNegocioDeLasPiedras out/el_negocio_de_las_piedras.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:rockefeller": "remotion render src/index.ts ElTrucoDeRockefeller out/el_truco_de_rockefeller.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:guerra": "remotion render src/index.ts LaGuerraDe38Minutos out/la_guerra_de_38_minutos.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:rsi": "remotion render src/index.ts GoogleYElRsi out/google_y_el_rsi.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

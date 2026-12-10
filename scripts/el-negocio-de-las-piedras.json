@@ -1,0 +1,41 @@
+{
+  "slug": "el-negocio-de-las-piedras",
+  "title": "Ganó $15 Millones Vendiendo Piedras",
+  "constPrefix": "PIEDRAS",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+14%",
+  "pitch": "+2Hz",
+  "musicMood": "upbeat",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Este hombre ganó quince millones de dólares en seis meses... ¡vendiendo piedras de la calle!",
+      "highlights": ["quince", "millones", "seis", "meses", "piedras"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "idea",
+      "text": "En 1975, Gary Dahl escuchó a sus amigos quejarse de sus mascotas y soltó una broma: «Mi mascota perfecta es una piedra».",
+      "highlights": ["1975", "Gary", "Dahl", "mascota", "piedra"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "packaging",
+      "text": "Compró piedras de playa a un centavo, las metió en cajas con agujeros para respirar y escribió un manual de humor.",
+      "highlights": ["un", "centavo", "cajas", "agujeros", "manual"],
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "explosion",
+      "text": "La vendió a cuatro dólares como «la mascota que nunca muere, no ensucia y no pide comida». ¡Vendió un millón y medio!",
+      "highlights": ["cuatro", "dólares", "nunca", "muere", "millón"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "kicker",
+      "text": "No vendió una piedra... vendió una historia. ¿Tú comprarías una o te parece una locura?",
+      "highlights": ["piedra", "historia", "locura"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

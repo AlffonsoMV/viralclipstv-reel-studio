@@ -331,7 +331,7 @@ export const WaterShaderLayer: React.FC<WaterShaderProps> = ({
     gl.uniform4fv(gl.getUniformLocation(prog, 'u_occRects'), oArr);
 
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.finish();
+    gl.flush();
   }, [frame, zones, lights, ripples, occludeRects]);
 
   if (zones.length === 0) return null;
@@ -339,8 +339,8 @@ export const WaterShaderLayer: React.FC<WaterShaderProps> = ({
   return (
     <canvas
       ref={canvasRef}
-      width={Math.round(VIEW_W / 3)}
-      height={Math.round(VIEW_H / 3)}
+      width={VIEW_W / 4}
+      height={VIEW_H / 4}
       style={{
         position: 'absolute',
         inset: 0,

@@ -1,34 +1,24 @@
 import React from 'react';
 import { Audio, staticFile, useCurrentFrame } from 'remotion';
 import {
-  Camera,
-  CameraKeyframe,
   CinemaFXLayer,
   CinemaPostShaderLayer,
   LIGHTING_THEMES,
-  LightingOverlay,
+  PALETTE,
   RtxLight,
-  RtxOccluder,
   RtxShaderLayer,
-  SceneLightProvider,
+  SceneCut,
   Subtitles,
   VIEW_H,
   VIEW_W,
   Watermark,
-  breathe,
   clamp,
-  easeInOut,
   easeOut,
   easeOutBack,
-  evalCamera,
+  lerp,
 } from '../../engine';
-import {
-  ApplauseBurst,
-  Starburst,
-  Stickman,
-  WarplaneBlueprintBackdrop,
-} from '../../assets';
-import { AVION_BEATS, AVION_SUBTITLES } from './subtitles';
+import { WarplaneBlueprintBackdrop } from '../../assets';
+import { AVION_BEATS, AVION_DURATION, AVION_SUBTITLES } from './subtitles';
 
 export interface LaParadojaDelAvionProps {
   showSubtitles?: boolean;
@@ -37,31 +27,17 @@ export interface LaParadojaDelAvionProps {
   rtxEnabled?: boolean;
 }
 
-const worldToScreen = (
-  wx: number,
-  wy: number,
-  cam: { cx: number; cy: number; zoom: number }
-): [number, number] => [
-  VIEW_W / 2 + (wx - cam.cx) * cam.zoom,
-  VIEW_H / 2 + (wy - cam.cy) * cam.zoom,
-];
-
+const INK = PALETTE.ink;
 const B = AVION_BEATS;
 
-const CAMERA_KEYFRAMES: CameraKeyframe[] = [
-  { frame: 0, cx: 360, cy: 520, zoom: 1.18 },
-  { frame: 26, cx: 360, cy: 615, zoom: 1.0, ease: 'easeOut' },
-  { frame: B.data.startFrame, cx: 360, cy: 530, zoom: 1.14 },
-  { frame: B.data.endFrame, cx: 360, cy: 560, zoom: 1.1, ease: 'easeInOut' },
-  { frame: B.twist.startFrame, cx: 360, cy: 635, zoom: 1.06 },
-  { frame: B.result.startFrame, cx: 360, cy: 545, zoom: 1.14, ease: 'easeOut' },
-  { frame: B.kicker.startFrame, cx: 360, cy: 620, zoom: 1.02 },
-  { frame: B.kicker.endFrame, cx: 360, cy: 635, zoom: 1.0, ease: 'easeOut' },
-];
-
 /**
- * "EL ERROR MATEMÁTICO QUE SALVÓ MILES DE VIDAS" — Abraham Wald & Survivorship Bias (1943)
- * High-substance math/logic viral Reel with animated WWII bomber blueprint!
+ * "EL ERROR MATEMÁTICO QUE SALVÓ MILES DE VIDAS" — v2 Pure Kinetic Blueprint Edition (@unminutodeporques style)
+ * ZERO static standing characters — 5 kinetic visual scenes:
+ *   Scene 1 (hook): WWII Bomber Squadron flying through flak clouds + red "ERROR MORTAL" stamp!
+ *   Scene 2 (data): Macro WWII Bomber Blueprint with rapid-fire red bullet holes popping across wings & tail!
+ *   Scene 3 (twist): Split-Screen "VOLVIERON (Alas)" vs "CAYERON (Motor)" with smoking plane plunging!
+ *   Scene 4 (result): Emerald-Green Armor Shields locking onto untouched Engines & Cockpit!
+ *   Scene 5 (kicker): Giant Glowing Iceberg Metaphor ("DATOS QUE VES" vs "DATOS QUE NO VES")!
  */
 export const LaParadojaDelAvion: React.FC<LaParadojaDelAvionProps> = ({
   showSubtitles = true,
@@ -70,157 +46,125 @@ export const LaParadojaDelAvion: React.FC<LaParadojaDelAvionProps> = ({
   rtxEnabled = true,
 }) => {
   const frame = useCurrentFrame();
-  const cam = evalCamera(frame, CAMERA_KEYFRAMES);
-
-  const bulletProgress = easeOut(clamp((frame - 15) / (B.data.endFrame - 15), 0.15, 1));
-  const showArmorFix = frame >= B.twist.startFrame + 24;
-
-  const sceneLight = {
-    keyX: 360,
-    keyY: 460,
-    rimColor: showArmorFix ? '#52FF9E' : '#FF6B5A',
-    rimIntensity: 0.85,
-    backRimColor: '#66B8FF',
-    backRimIntensity: 0.4,
-    bounceColor: '#3A7AE0',
-    bounceIntensity: 0.25,
-    wallShadowOpacity: 0.3,
-    shadowTint: '#071226',
-  };
-
-  const [bpSx, bpSy] = worldToScreen(360, 460, cam);
+  const isSolved = frame >= B.result.startFrame;
   const rtxLights: RtxLight[] = [
-    {
-      x: bpSx,
-      y: bpSy,
-      color: showArmorFix ? [0.32, 1.0, 0.62] : [1.0, 0.38, 0.32],
-      intensity: 0.92,
-      radius: 740 * cam.zoom,
-    },
-  ];
-  const [gSx, gSy] = worldToScreen(185, 815, cam);
-  const [wSx, wSy] = worldToScreen(535, 815, cam);
-  const rtxOccluders: RtxOccluder[] = [
-    { x: gSx, y: gSy, r: 64 * cam.zoom },
-    { x: wSx, y: wSy, r: 64 * cam.zoom },
+    { x: 360, y: 480, color: isSolved ? [0.34, 1.0, 0.64] : [1.0, 0.42, 0.34], intensity: 0.88, radius: 740 },
   ];
   const baseTheme = LIGHTING_THEMES.midnightTungsten;
 
   return (
-    <SceneLightProvider value={sceneLight}>
-      <div style={{ width: VIEW_W, height: VIEW_H, position: 'relative', overflow: 'hidden', background: '#091830' }}>
-        <Audio src={staticFile('videos/la-paradoja-del-avion/audio.m4a')} volume={0.95} />
+    <div style={{ width: VIEW_W, height: VIEW_H, position: 'relative', overflow: 'hidden', background: '#091830' }}>
+      <Audio src={staticFile('videos/la-paradoja-del-avion/audio.m4a')} volume={0.95} />
 
-        <Camera state={cam}>
-          <WarplaneBlueprintBackdrop
-            frame={frame}
-            bulletProgress={bulletProgress}
-            showArmorFix={showArmorFix}
-          />
+      <svg width={VIEW_W} height={VIEW_H} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} style={{ display: 'block' }}>
+        <rect width={VIEW_W} height={VIEW_H} fill="#091830" />
 
-          {/* Military General (Left — insists on armoring bullet holes -> mind blown!) */}
-          <Stickman
-            id="general"
-            outfit="policeUniform"
-            outfitColor="#2E4432"
-            accentColor="#F6C84C"
-            hat="chauffeurCap"
-            pose={{
-              x: 185,
-              y: 830,
-              scale: 0.8,
-              frame,
-              showLegs: true,
-              bodyBob: breathe(frame, 0.08, 3.6),
-              leftArm: { elbow: [-90, -10], hand: [-102, 54], handShape: 'round' },
-              rightArm: showArmorFix
-                ? { elbow: [96, -54], hand: [74, -130], handShape: 'open' }
-                : { elbow: [104, -44], hand: [144, -102], handShape: 'point', handRotate: -32 },
-              face: {
-                mustache: true,
-                eyes: showArmorFix ? 'wide' : 'angry',
-                brows: showArmorFix ? 'raised' : 'furrowed',
-                mouth: showArmorFix ? 'openO' : 'flat',
-                sweat: showArmorFix,
-              },
-            }}
-          />
-
-          {/* Mathematician Abraham Wald (Right — calm genius pointing at the engines!) */}
-          <Stickman
-            id="abraham-wald"
-            outfit="professorTweed"
-            hat="bowlHair"
-            pose={{
-              x: 535,
-              y: 830,
-              scale: 0.8,
-              flipX: true,
-              frame,
-              showLegs: true,
-              bodyBob: breathe(frame, 0.07, 3.6),
-              leftArm: { elbow: [-90, -10], hand: [-100, 56], handShape: 'round' },
-              rightArm: showArmorFix
-                ? { elbow: [106, -50], hand: [148, -118], handShape: 'point', handRotate: -38 }
-                : { elbow: [98, -22], hand: [126, -62], handShape: 'open' },
-              face: {
-                glasses: true,
-                eyes: showArmorFix ? 'happyArc' : 'skeptical',
-                brows: showArmorFix ? 'raised' : 'none',
-                mouth: showArmorFix ? 'bigSmile' : 'smirk',
-                blush: showArmorFix ? 0.28 : 0,
-              },
-            }}
-          />
-
-          {showArmorFix && (
-            <>
-              <Starburst
-                x={360}
-                y={420}
-                size={84 * easeOutBack(clamp((frame - (B.twist.startFrame + 24)) / 14, 0, 1))}
-                opacity={clamp(1 - (frame - (B.twist.startFrame + 40)) / 16, 0, 1)}
-              />
-              <ApplauseBurst frame={frame} startFrame={B.result.startFrame + 6} cx={360} cy={460} />
-            </>
+        {/* SCENE 1 (HOOK): Flying WWII Bomber + "ERROR MORTAL" Stamp */}
+        <SceneCut frame={frame} from={0} to={B.data.startFrame} transition="zoomOut">
+          {(lf, dur, p) => (
+            <g>
+              <WarplaneBlueprintBackdrop frame={frame} bulletProgress={0.5} showArmorFix={false} />
+              <g transform={`translate(360, 740) rotate(-6) scale(${easeOutBack(clamp((lf - 24) / 14, 0, 1))})`}>
+                <rect x={-230} y={-52} width={460} height={104} rx={18} fill="#B81822" stroke="#FFE458" strokeWidth={7} />
+                <text x={0} y={14} textAnchor="middle" fill="#FFFFFF" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={40}>
+                  ⚠ ERROR MORTAL
+                </text>
+              </g>
+            </g>
           )}
+        </SceneCut>
 
-          <LightingOverlay night={0.2} bulbGlow={{ x: 360, y: 460, radius: 540, intensity: 0.6 }} />
-        </Camera>
+        {/* SCENE 2 (DATA): Macro Zoom on Blueprint with Bullet Holes Popping Rapidly */}
+        <SceneCut frame={frame} from={B.data.startFrame} to={B.twist.startFrame} transition="zoomIn">
+          {(lf, dur, p) => (
+            <g transform="translate(360, 520) scale(1.18) translate(-360, -480)">
+              <WarplaneBlueprintBackdrop frame={frame} bulletProgress={p} showArmorFix={false} />
+            </g>
+          )}
+        </SceneCut>
 
-        {rtxEnabled && (
-          <RtxShaderLayer
-            lights={rtxLights}
-            occluders={rtxOccluders}
-            volumetric={baseTheme.rtxVolumetric * 0.72}
-            giBounce={baseTheme.rtxGiBounce * 0.64}
-            grain={baseTheme.rtxGrain * 0.52}
-            shadowDepth={baseTheme.rtxShadowDepth}
-            opacity={0.62}
-          />
-        )}
-        {rtxEnabled && (
-          <CinemaPostShaderLayer
-            lights={rtxLights}
-            wetFloorY={worldToScreen(360, 910, cam)[1]}
-            wetness={0.14}
-            painterlyShadows={0.24}
-            lensDirt={0.1}
-            grade="kodak2383"
-          />
-        )}
-        <CinemaFXLayer
-          camZoom={cam.zoom}
-          particles="pollen"
-          particleColor="#8CC8FF"
-          particleCount={8}
-          foregroundBokeh
-          halation={0.12}
-          chromaticEdge={0.07}
-        />
-        {showWatermark && <Watermark text={watermarkText} defaultX={74} defaultY={118} opacity={0.68} />}
-        {showSubtitles && <Subtitles cues={AVION_SUBTITLES} y={1088} fontSize={44} />}
-      </div>
-    </SceneLightProvider>
+        {/* SCENE 3 (TWIST): Split-Screen Survivors vs Fallen Planes Hit in Engine! */}
+        <SceneCut frame={frame} from={B.twist.startFrame} to={B.result.startFrame} transition="slideUp">
+          {(lf, dur, p) => {
+            const dropY = lerp(420, 780, easeOut(p));
+            return (
+              <g>
+                <rect width={VIEW_W} height={VIEW_H} fill="#0A162C" />
+                <line x1={360} y1={140} x2={360} y2={940} stroke="#4C8CE0" strokeWidth={4} strokeDasharray="12 10" />
+
+                {/* Left: Returned safely */}
+                <text x={180} y={220} textAnchor="middle" fill="#52F29A" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={26}>
+                  ✓ VOLVIERON
+                </text>
+                <text x={180} y={258} textAnchor="middle" fill="#9AC6F8" fontFamily="monospace" fontWeight="bold" fontSize={20}>
+                  (Balas en alas)
+                </text>
+                <g transform={`translate(180, ${520 + Math.sin(lf * 0.14) * 14}) scale(0.55)`}>
+                  <polygon points="0,-160 28,-40 210,10 210,45 28,25 22,150 75,180 75,205 -75,205 -75,180 -22,150 -28,25 -210,45 -210,10 -28,-40" fill="#2A62A8" stroke="#DCEFFF" strokeWidth={8} />
+                  <circle cx={-120} cy={18} r={12} fill="#FF4238" />
+                  <circle cx={135} cy={22} r={12} fill="#FF4238" />
+                </g>
+
+                {/* Right: Shot in engine -> Never came back! */}
+                <text x={540} y={220} textAnchor="middle" fill="#FF5A4E" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={26}>
+                  ✗ NO VOLVIERON
+                </text>
+                <text x={540} y={258} textAnchor="middle" fill="#FFB2A8" fontFamily="monospace" fontWeight="bold" fontSize={20}>
+                  (Impacto en motor)
+                </text>
+                <g transform={`translate(540, ${dropY}) rotate(${145 + p * 25}) scale(0.55)`}>
+                  <polygon points="0,-160 28,-40 210,10 210,45 28,25 22,150 75,180 75,205 -75,205 -75,180 -22,150 -28,25 -210,45 -210,10 -28,-40" fill="#463242" stroke="#FF6B5A" strokeWidth={8} />
+                  <circle cx={0} cy={-70} r={24} fill="#FF6B24" />
+                  <circle cx={0} cy={-70} r={12} fill="#FFE866" />
+                </g>
+              </g>
+            );
+          }}
+        </SceneCut>
+
+        {/* SCENE 4 (RESULT): Armor Shields Lock onto Untouched Engines & Cockpit */}
+        <SceneCut frame={frame} from={B.result.startFrame} to={B.kicker.startFrame} transition="flash">
+          {() => (
+            <g transform="translate(360, 520) scale(1.16) translate(-360, -480)">
+              <WarplaneBlueprintBackdrop frame={frame} bulletProgress={1} showArmorFix />
+            </g>
+          )}
+        </SceneCut>
+
+        {/* SCENE 5 (KICKER): Giant Glowing Iceberg Metaphor ("DATOS QUE NO VES") */}
+        <SceneCut frame={frame} from={B.kicker.startFrame} to={AVION_DURATION + 10} transition="zoomIn">
+          {(lf) => (
+            <g>
+              <rect width={VIEW_W} height={460} fill="#14325C" />
+              <rect y={460} width={VIEW_W} height={820} fill="#081832" />
+              <line x1={0} y1={460} x2={VIEW_W} y2={460} stroke="#72D8FF" strokeWidth={6} />
+              {/* Visible Iceberg Tip */}
+              <polygon points="360,260 470,460 250,460" fill="#DDF4FF" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              {/* Massive Hidden Underwater Iceberg */}
+              <polygon points="250,460 470,460 565,670 435,880 265,860 165,640" fill="#2A74B8" fillOpacity={0.85} stroke="#72D8FF" strokeWidth={6} strokeLinejoin="round" />
+              <text x={360} y={415} textAnchor="middle" fill="#102442" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={24}>
+                LO QUE VES
+              </text>
+              <text x={360} y={665} textAnchor="middle" fill="#FFE27A" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={36}>
+                LOS DATOS QUE
+              </text>
+              <text x={360} y={715} textAnchor="middle" fill="#FFE27A" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize={40}>
+                NO VES
+              </text>
+            </g>
+          )}
+        </SceneCut>
+      </svg>
+
+      {rtxEnabled && (
+        <RtxShaderLayer lights={rtxLights} occluders={[]} volumetric={baseTheme.rtxVolumetric * 0.68} giBounce={baseTheme.rtxGiBounce * 0.58} grain={0.45} shadowDepth={0.2} opacity={0.58} />
+      )}
+      {rtxEnabled && (
+        <CinemaPostShaderLayer lights={rtxLights} wetFloorY={1180} wetness={0.08} painterlyShadows={0.22} lensDirt={0.1} grade="kodak2383" />
+      )}
+      <CinemaFXLayer camZoom={1.04} particles="pollen" particleColor="#8CC8FF" particleCount={8} foregroundBokeh halation={0.12} chromaticEdge={0.06} />
+      {showWatermark && <Watermark text={watermarkText} defaultX={74} defaultY={118} opacity={0.68} />}
+      {showSubtitles && <Subtitles cues={AVION_SUBTITLES} y={1088} fontSize={44} />}
+    </div>
   );
 };

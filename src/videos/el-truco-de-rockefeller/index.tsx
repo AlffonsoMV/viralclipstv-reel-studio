@@ -1,35 +1,24 @@
 import React from 'react';
 import { Audio, staticFile, useCurrentFrame } from 'remotion';
+import { Stickman } from '../../assets';
 import {
-  Camera,
-  CameraKeyframe,
   CinemaFXLayer,
   CinemaPostShaderLayer,
   LIGHTING_THEMES,
-  LightingOverlay,
+  PALETTE,
   RtxLight,
-  RtxOccluder,
   RtxShaderLayer,
-  SceneLightProvider,
+  SceneCut,
   Subtitles,
   VIEW_H,
   VIEW_W,
   Watermark,
-  breathe,
   clamp,
-  easeInOut,
   easeOut,
   easeOutBack,
-  evalCamera,
   lerp,
 } from '../../engine';
-import {
-  ApplauseBurst,
-  OilEmpireBackdrop,
-  Starburst,
-  Stickman,
-} from '../../assets';
-import { ROCKEFELLER_BEATS, ROCKEFELLER_SUBTITLES } from './subtitles';
+import { ROCKEFELLER_BEATS, ROCKEFELLER_DURATION, ROCKEFELLER_SUBTITLES } from './subtitles';
 
 export interface ElTrucoDeRockefellerProps {
   showSubtitles?: boolean;
@@ -38,31 +27,18 @@ export interface ElTrucoDeRockefellerProps {
   rtxEnabled?: boolean;
 }
 
-const worldToScreen = (
-  wx: number,
-  wy: number,
-  cam: { cx: number; cy: number; zoom: number }
-): [number, number] => [
-  VIEW_W / 2 + (wx - cam.cx) * cam.zoom,
-  VIEW_H / 2 + (wy - cam.cy) * cam.zoom,
-];
-
+const INK = PALETTE.ink;
 const B = ROCKEFELLER_BEATS;
 
-const CAMERA_KEYFRAMES: CameraKeyframe[] = [
-  { frame: 0, cx: 360, cy: 650, zoom: 1.18 },
-  { frame: 26, cx: 360, cy: 675, zoom: 1.0, ease: 'easeOut' },
-  { frame: B.hook.endFrame, cx: 360, cy: 680, zoom: 1.05, ease: 'easeInOut' },
-  { frame: B.insight.startFrame, cx: 320, cy: 695, zoom: 1.12 },
-  { frame: B.insight.endFrame, cx: 360, cy: 680, zoom: 1.04, ease: 'easeInOut' },
-  { frame: B.rebate.startFrame, cx: 380, cy: 685, zoom: 1.16 },
-  { frame: B.rebate.endFrame, cx: 360, cy: 660, zoom: 1.08, ease: 'easeOut' },
-  { frame: B.monopoly.startFrame, cx: 360, cy: 620, zoom: 1.04 },
-  { frame: B.monopoly.endFrame, cx: 360, cy: 655, zoom: 1.1, ease: 'easeInOut' },
-  { frame: B.kicker.startFrame, cx: 360, cy: 665, zoom: 1.02 },
-  { frame: B.kicker.endFrame, cx: 360, cy: 670, zoom: 1.0, ease: 'easeOut' },
-];
-
+/**
+ * "EL TRUCO DE ROCKEFELLER" — v2 Kinetic Multi-Scene Edition (@unminutodeporques style)
+ * 5 completely distinct industrial-cinema scenes synced to every spoken beat:
+ *   Scene 1 (hook): Giant Golden Oil Crown + Monopoly Chessboard crushing rival pieces!
+ *   Scene 2 (insight): Split-Screen "❌ EXCAVAR POZOS (Azar)" vs "✅ CONTROLAR REFINERÍAS + TRENES (Chokepoint)"!
+ *   Scene 3 (rebate): Moving Steam Train carrying oil barrels — EVERY rival barrel drops golden coins straight into Rockefeller's pocket!
+ *   Scene 4 (monopoly): Domino chain of rival oil companies collapsing ("QUIEBRA") → Market Share Pie surging to 90%!
+ *   Scene 5 (kicker): Rockefeller holding the master railroad lever ("Quien controla la distribución, controla el juego")!
+ */
 export const ElTrucoDeRockefeller: React.FC<ElTrucoDeRockefellerProps> = ({
   showSubtitles = true,
   showWatermark = true,
@@ -70,133 +46,330 @@ export const ElTrucoDeRockefeller: React.FC<ElTrucoDeRockefellerProps> = ({
   rtxEnabled = true,
 }) => {
   const frame = useCurrentFrame();
-  const cam = evalCamera(frame, CAMERA_KEYFRAMES);
 
-  const monopolyT = easeInOut(clamp((frame - B.rebate.startFrame) / (B.monopoly.endFrame - B.rebate.startFrame), 0, 1));
-  const monopolyPct = frame < B.rebate.startFrame ? 12 : lerp(12, 90, monopolyT);
-  const isMonopoly = frame >= B.monopoly.startFrame;
-
-  const sceneLight = {
-    keyX: 360,
-    keyY: 500,
-    rimColor: '#FFD678',
-    rimIntensity: 0.9,
-    backRimColor: '#FF6B4A',
-    backRimIntensity: 0.35,
-    bounceColor: '#E89242',
-    bounceIntensity: 0.28,
-    wallShadowOpacity: 0.34,
-    shadowTint: '#160C14',
-  };
-
-  const [sunSx, sunSy] = worldToScreen(360, 500, cam);
-  const rtxLights: RtxLight[] = [{ x: sunSx, y: sunSy, color: [1.0, 0.72, 0.36], intensity: 0.98, radius: 780 * cam.zoom }];
-  const [rSx, rSy] = worldToScreen(220, 770, cam);
-  const rtxOccluders: RtxOccluder[] = [{ x: rSx, y: rSy, r: 66 * cam.zoom }];
-  const baseTheme = LIGHTING_THEMES.goldenHour;
+  const rtxLights: RtxLight[] = [
+    {
+      x: 360,
+      y: 420,
+      color: frame >= B.monopoly.startFrame ? [1.0, 0.78, 0.34] : [0.95, 0.65, 0.35],
+      intensity: 0.9,
+      radius: 760,
+    },
+  ];
+  const baseTheme = LIGHTING_THEMES.midnightTungsten;
 
   return (
-    <SceneLightProvider value={sceneLight}>
-      <div style={{ width: VIEW_W, height: VIEW_H, position: 'relative', overflow: 'hidden', background: '#140E14' }}>
-        <Audio src={staticFile('videos/el-truco-de-rockefeller/audio.m4a')} volume={0.95} />
+    <div style={{ width: VIEW_W, height: VIEW_H, position: 'relative', overflow: 'hidden', background: '#0E0B10' }}>
+      <Audio src={staticFile('videos/el-truco-de-rockefeller/audio.m4a')} volume={0.95} />
 
-        <Camera state={cam}>
-          <OilEmpireBackdrop frame={frame} monopolyPct={monopolyPct} />
+      <svg width={VIEW_W} height={VIEW_H} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} style={{ display: 'block' }}>
+        <defs>
+          <radialGradient id="roc-bg-gold" cx="50%" cy="38%" r="70%">
+            <stop offset="0%" stopColor="#3B2914" />
+            <stop offset="100%" stopColor="#0C0908" />
+          </radialGradient>
+          <radialGradient id="roc-bg-rail" cx="50%" cy="40%" r="72%">
+            <stop offset="0%" stopColor="#262033" />
+            <stop offset="100%" stopColor="#0C0A12" />
+          </radialGradient>
+          <radialGradient id="roc-bg-red" cx="50%" cy="42%" r="70%">
+            <stop offset="0%" stopColor="#3D171C" />
+            <stop offset="100%" stopColor="#10080A" />
+          </radialGradient>
+        </defs>
 
-          {/* John D. Rockefeller (Tuxedo + TopHat billionaire titan!) */}
-          <Stickman
-            id="rockefeller"
-            outfit="tuxedo"
-            hat="topHat"
-            pose={{
-              x: 225,
-              y: 805,
-              scale: 0.86,
-              frame,
-              showLegs: true,
-              bodyBob: breathe(frame, 0.07, 3.8),
-              headTilt: isMonopoly ? -4 : 2,
-              leftArm: { elbow: [-94, -12], hand: [-106, 54], handShape: 'round' },
-              rightArm: isMonopoly
-                ? { elbow: [108, -46], hand: [150, -112], handShape: 'point', handRotate: -26 }
-                : { elbow: [100, -24], hand: [134, -68], handShape: 'open' },
-              face: {
-                eyes: isMonopoly ? 'skeptical' : 'normal',
-                brows: isMonopoly ? 'raised' : 'none',
-                mouth: isMonopoly ? 'bigSmile' : 'smirk',
-                blush: isMonopoly ? 0.24 : 0,
-              },
-            }}
-          />
+        {/* ================================================================
+            SCENE 1 (hook): Rockefeller's Brutal Monopoly Move
+            ================================================================ */}
+        <SceneCut frame={frame} from={0} to={B.insight.startFrame} transition="zoomIn">
+          {(lf) => {
+            const kingDrop = easeOutBack(clamp((lf - 35) / 18, 0, 1));
+            const rivalsFall = easeOut(clamp((lf - 46) / 22, 0, 1));
+            return (
+              <g>
+                <rect width={VIEW_W} height={VIEW_H} fill="url(#roc-bg-gold)" />
+                <text x={360} y={168} textAnchor="middle" fill="#FFD54F" fontSize={34} fontWeight={900} fontFamily="system-ui">
+                  EL HOMBRE MÁS RICO DE LA HISTORIA
+                </text>
 
-          {/* Bankrupt Rival Refiner on Right */}
-          <Stickman
-            id="rival-oil"
-            outfit="detectiveTrench"
-            hat="detectiveFedora"
-            pose={{
-              x: 525,
-              y: 812,
-              scale: 0.82,
-              flipX: true,
-              frame,
-              showLegs: true,
-              bodyBob: breathe(frame, 0.09, 3.5),
-              bodyLean: isMonopoly ? -7 : 0,
-              leftArm: { elbow: [-90, -10], hand: [-96, 58], handShape: 'round' },
-              rightArm: isMonopoly
-                ? { elbow: [96, -54], hand: [74, -130], handShape: 'open' }
-                : { elbow: [94, -18], hand: [118, -56], handShape: 'fist' },
-              face: {
-                eyes: isMonopoly ? 'xPain' : 'angry',
-                brows: isMonopoly ? 'sad' : 'furrowed',
-                mouth: isMonopoly ? 'openO' : 'frown',
-                sweat: isMonopoly,
-                steam: !isMonopoly && frame >= B.rebate.startFrame,
-              },
-            }}
-          />
+                {/* Oil Chessboard Platform */}
+                <polygon points="80,680 640,680 580,540 140,540" fill="#2A201A" stroke="#FFD54F" strokeWidth={6} />
 
-          {isMonopoly && (
-            <>
-              <Starburst
-                x={360}
-                y={460}
-                size={82 * easeOutBack(clamp((frame - B.monopoly.startFrame) / 14, 0, 1))}
-                opacity={clamp(1 - (frame - (B.monopoly.startFrame + 16)) / 16, 0, 1)}
-              />
-              <ApplauseBurst frame={frame} startFrame={B.kicker.startFrame + 6} cx={360} cy={490} />
-            </>
-          )}
+                {/* Rival Oil Barrels Getting Knocked Over */}
+                {[-160, 160].map((dx, i) => (
+                  <g
+                    key={i}
+                    transform={`translate(${360 + dx + (i === 0 ? -rivalsFall * 55 : rivalsFall * 55)}, ${585 + rivalsFall * 25}) rotate(${
+                      (i === 0 ? -75 : 75) * rivalsFall
+                    })`}
+                  >
+                    <rect x={-36} y={-55} width={72} height={100} rx={10} fill="#4A4E5E" stroke={INK} strokeWidth={6} />
+                    <text x={0} y={8} textAnchor="middle" fill="#FF6B7A" fontSize={20} fontWeight={900}>
+                      RIVAL
+                    </text>
+                  </g>
+                ))}
 
-          <LightingOverlay night={0.18} bulbGlow={{ x: 360, y: 500, radius: 560, intensity: 0.7 }} />
-        </Camera>
+                {/* Giant Golden Standard Oil Barrel Slamming Center */}
+                <g transform={`translate(360, ${lerp(220, 520, kingDrop)})`}>
+                  <rect x={-78} y={-110} width={156} height={200} rx={18} fill="#FFD54F" stroke={INK} strokeWidth={9} />
+                  <rect x={-78} y={-40} width={156} height={24} fill="#181410" />
+                  <rect x={-78} y={32} width={156} height={24} fill="#181410" />
+                  <text x={0} y={10} textAnchor="middle" fill={INK} fontSize={30} fontWeight={900} fontFamily="system-ui">
+                    STANDARD
+                  </text>
+                  {/* Crown on top */}
+                  <polygon points="-52,-112 -65,-165 -20,-135 0,-180 20,-135 65,-165 52,-112" fill="#FFF176" stroke={INK} strokeWidth={6} />
+                </g>
 
-        {rtxEnabled && (
-          <RtxShaderLayer
-            lights={rtxLights}
-            occluders={rtxOccluders}
-            volumetric={baseTheme.rtxVolumetric * 0.78}
-            giBounce={baseTheme.rtxGiBounce * 0.68}
-            grain={baseTheme.rtxGrain * 0.6}
-            shadowDepth={baseTheme.rtxShadowDepth}
-            opacity={0.64}
-          />
-        )}
-        {rtxEnabled && (
-          <CinemaPostShaderLayer
-            lights={rtxLights}
-            wetFloorY={worldToScreen(360, 840, cam)[1]}
-            wetness={0.22}
-            painterlyShadows={0.3}
-            lensDirt={0.14}
-            grade="kodak2383"
-          />
-        )}
-        <CinemaFXLayer camZoom={cam.zoom} particles="pollen" particleCount={9} foregroundBokeh halation={0.14} chromaticEdge={0.07} />
-        {showWatermark && <Watermark text={watermarkText} defaultX={74} defaultY={118} opacity={0.68} />}
-        {showSubtitles && <Subtitles cues={ROCKEFELLER_SUBTITLES} y={1088} fontSize={44} />}
-      </div>
-    </SceneLightProvider>
+                <rect x={115} y={735} width={490} height={86} rx={24} fill="#1A120E" stroke="#FFD54F" strokeWidth={5} />
+                <text x={360} y={790} textAnchor="middle" fill="#FFD54F" fontSize={38} fontWeight={900} fontFamily="system-ui">
+                  EL TRUCO DEL MONOPOLIO 👑
+                </text>
+              </g>
+            );
+          }}
+        </SceneCut>
+
+        {/* ================================================================
+            SCENE 2 (insight): Split-Screen — Drilling Oil vs Refineries + Trains!
+            ================================================================ */}
+        <SceneCut frame={frame} from={B.insight.startFrame} to={B.rebate.startFrame} transition="slideUp">
+          {(lf) => {
+            const secretPop = easeOutBack(clamp((lf - 90) / 18, 0, 1));
+            return (
+              <g>
+                <rect width={VIEW_W} height={VIEW_H} fill="url(#roc-bg-rail)" />
+                {/* Top Card: Drilling = Gamble */}
+                <rect x={55} y={150} width={610} height={275} rx={28} fill="#261922" stroke="#FF5E6C" strokeWidth={5} />
+                <text x={360} y={210} textAnchor="middle" fill="#FF7B89" fontSize={30} fontWeight={900} fontFamily="system-ui">
+                  ❌ TODOS BUSCABAN PETRÓLEO
+                </text>
+                <text x={360} y={320} textAnchor="middle" fontSize={78}>
+                  ⛏️ 💨 🎲
+                </text>
+                <text x={360} y={388} textAnchor="middle" fill="#DDD" fontSize={26} fontWeight={800} fontFamily="system-ui">
+                  Alto riesgo, pura suerte
+                </text>
+
+                {/* Bottom Card: Refineries + Secret Train Pact */}
+                <g transform={`translate(360, 650) scale(${secretPop})`} opacity={secretPop}>
+                  <rect x={-305} y={-185} width={610} height={370} rx={28} fill="#162920" stroke="#FFD54F" strokeWidth={7} />
+                  <text x={0} y={-122} textAnchor="middle" fill="#FFD54F" fontSize={32} fontWeight={900} fontFamily="system-ui">
+                    ✅ ROCKEFELLER: EL CUELLO DE BOTELLA
+                  </text>
+                  <text x={0} y={-20} textAnchor="middle" fontSize={82}>
+                    🏭 + 🚂
+                  </text>
+                  <text x={0} y={65} textAnchor="middle" fill="#3CE398" fontSize={34} fontWeight={900} fontFamily="system-ui">
+                    REFINERÍAS + PACTO CON TRENES
+                  </text>
+                  <text x={0} y={120} textAnchor="middle" fill="#D5F7E6" fontSize={24} fontWeight={800} fontFamily="system-ui">
+                    (El famoso “Rebate” secreto)
+                  </text>
+                </g>
+              </g>
+            );
+          }}
+        </SceneCut>
+
+        {/* ================================================================
+            SCENE 3 (rebate): Moving Freight Train Paying Commission to Rockefeller!
+            ================================================================ */}
+        <SceneCut frame={frame} from={B.rebate.startFrame} to={B.monopoly.startFrame} transition="cut">
+          {(lf) => {
+            const trainX = ((lf * 9) % 1050) - 260;
+            const coinPop = ((lf % 28) / 28);
+            return (
+              <g>
+                <rect width={VIEW_W} height={VIEW_H} fill="url(#roc-bg-rail)" />
+                <text x={360} y={168} textAnchor="middle" fill="#FFD54F" fontSize={32} fontWeight={900} fontFamily="system-ui">
+                  EL PACTO SECRETO DE LOS TRENES
+                </text>
+
+                {/* Railroad Tracks */}
+                <rect x={0} y={540} width={720} height={18} fill="#7B8599" stroke={INK} strokeWidth={4} />
+                {[40, 120, 200, 280, 360, 440, 520, 600, 680].map((tx) => (
+                  <rect key={tx} x={tx} y={554} width={28} height={16} fill="#5C3D28" />
+                ))}
+
+                {/* Moving Oil Freight Train */}
+                <g transform={`translate(${trainX}, 475)`}>
+                  {/* Rival Oil Tanker Car */}
+                  <rect x={-210} y={-40} width={170} height={85} rx={14} fill="#525A6E" stroke={INK} strokeWidth={6} />
+                  <text x={-125} y={10} textAnchor="middle" fill="#FF7B89" fontSize={22} fontWeight={900}>
+                    BARRIL RIVAL
+                  </text>
+                  {/* Locomotive */}
+                  <rect x={-20} y={-55} width={150} height={100} rx={12} fill="#2A2F3D" stroke={INK} strokeWidth={6} />
+                  <rect x={85} y={-95} width={32} height={45} fill="#1E222E" stroke={INK} strokeWidth={5} />
+                  {[-175, -80, 15, 95].map((wx) => (
+                    <circle key={wx} cx={wx} cy={52} r={18} fill="#FFD54F" stroke={INK} strokeWidth={5} />
+                  ))}
+                </g>
+
+                {/* Commission Coins Flying from Rival Train Straight into Rockefeller's Hand! */}
+                <g transform={`translate(${lerp(240, 495, coinPop)}, ${lerp(460, 690, coinPop) - Math.sin(coinPop * Math.PI) * 140})`}>
+                  <circle cx={0} cy={0} r={28} fill="#FFD54F" stroke={INK} strokeWidth={5} />
+                  <text x={0} y={10} textAnchor="middle" fill={INK} fontSize={30} fontWeight={900}>
+                    $
+                  </text>
+                </g>
+
+                {/* Rockefeller Smirking & Collecting Commission */}
+                <Stickman
+                  id="rock-collect"
+                  outfit="tuxedo"
+                  hat="topHat"
+                  pose={{
+                    x: 525,
+                    y: 785,
+                    scale: 0.72,
+                    flipX: true,
+                    frame: lf,
+                    face: { eyes: 'squint', brows: 'raised', mouth: 'smirk' },
+                    leftArm: { elbow: [-64, -22], hand: [-102, -62], handShape: 'grab' },
+                  }}
+                />
+
+                <rect x={55} y={640} width={360} height={145} rx={22} fill="#182B20" stroke="#3CE398" strokeWidth={5} />
+                <text x={235} y={695} textAnchor="middle" fill="#3CE398" fontSize={28} fontWeight={900} fontFamily="system-ui">
+                  💰 COBRABA COMISIÓN
+                </text>
+                <text x={235} y={736} textAnchor="middle" fill="#FFFFFF" fontSize={24} fontWeight={800} fontFamily="system-ui">
+                  por cada barril que
+                </text>
+                <text x={235} y={766} textAnchor="middle" fill="#FFD54F" fontSize={24} fontWeight={900} fontFamily="system-ui">
+                  enviaba su COMPETENCIA
+                </text>
+              </g>
+            );
+          }}
+        </SceneCut>
+
+        {/* ================================================================
+            SCENE 4 (monopoly): Rivals Bankrupt → 90% Market Share Pie Surge!
+            ================================================================ */}
+        <SceneCut frame={frame} from={B.monopoly.startFrame} to={B.kicker.startFrame} transition="flash">
+          {(lf) => {
+            const pct = Math.min(90, Math.floor(lerp(15, 90, easeOut(clamp((lf - 65) / 90, 0, 1)))));
+            const dash = (pct / 100) * (2 * Math.PI * 165);
+            return (
+              <g>
+                <rect width={VIEW_W} height={VIEW_H} fill="url(#roc-bg-red)" />
+                {/* 3 Rival Badges Getting Stamped "COMPRADA" */}
+                {[
+                  { x: 145, delay: 12 },
+                  { x: 360, delay: 34 },
+                  { x: 575, delay: 56 },
+                ].map((r, i) => {
+                  const dead = lf >= r.delay;
+                  return (
+                    <g key={i} transform={`translate(${r.x}, 215)`}>
+                      <rect x={-90} y={-52} width={180} height={104} rx={18} fill={dead ? '#2A1218' : '#262B38'} stroke={dead ? '#FF4B5C' : '#666'} strokeWidth={5} />
+                      <text x={0} y={-8} textAnchor="middle" fill="#CCC" fontSize={22} fontWeight={900}>
+                        RIVAL #{i + 1}
+                      </text>
+                      <text x={0} y={32} textAnchor="middle" fill={dead ? '#FF4B5C' : '#888'} fontSize={26} fontWeight={900}>
+                        {dead ? '❌ QUIEBRA' : 'ACTIVO'}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Giant 90% Monopoly Gauge */}
+                <g transform="translate(360, 565)">
+                  <circle cx={0} cy={0} r={165} fill="#181216" stroke="#3A2D36" strokeWidth={38} />
+                  <circle
+                    cx={0}
+                    cy={0}
+                    r={165}
+                    fill="none"
+                    stroke="#FFD54F"
+                    strokeWidth={38}
+                    strokeDasharray={`${dash} 1100`}
+                    transform="rotate(-90)"
+                  />
+                  <text x={0} y={18} textAnchor="middle" fill="#FFD54F" fontSize={92} fontWeight={900} fontFamily="monospace">
+                    {pct}%
+                  </text>
+                  <text x={0} y={66} textAnchor="middle" fill="#FFFFFF" fontSize={26} fontWeight={900} fontFamily="system-ui">
+                    DEL PETRÓLEO MUNDIAL
+                  </text>
+                </g>
+              </g>
+            );
+          }}
+        </SceneCut>
+
+        {/* ================================================================
+            SCENE 5 (kicker): Distribution Controls the Game + Save Card
+            ================================================================ */}
+        <SceneCut frame={frame} from={B.kicker.startFrame} to={ROCKEFELLER_DURATION + 1} transition="zoomOut">
+          {(lf) => {
+            const cardPop = easeOutBack(clamp(lf / 18, 0, 1));
+            return (
+              <g>
+                <rect width={VIEW_W} height={VIEW_H} fill="url(#roc-bg-gold)" />
+                <g transform={`translate(360, 395) scale(${cardPop})`}>
+                  <rect x={-295} y={-165} width={590} height={330} rx={32} fill="#161210" stroke="#FFD54F" strokeWidth={8} />
+                  <text x={0} y={-75} textAnchor="middle" fill="#FFE699" fontSize={32} fontWeight={900} fontFamily="system-ui">
+                    LA REGLA DE ORO:
+                  </text>
+                  <text x={0} y={12} textAnchor="middle" fill="#FFFFFF" fontSize={44} fontWeight={900} fontFamily="system-ui">
+                    QUIEN CONTROLA LA
+                  </text>
+                  <text x={0} y={74} textAnchor="middle" fill="#FFD54F" fontSize={54} fontWeight={900} fontFamily="system-ui">
+                    DISTRIBUCIÓN
+                  </text>
+                  <text x={0} y={132} textAnchor="middle" fill="#3CE398" fontSize={36} fontWeight={900} fontFamily="system-ui">
+                    CONTROLA EL JUEGO ♟️
+                  </text>
+                </g>
+
+                <Stickman
+                  id="rock-boss"
+                  outfit="tuxedo"
+                  hat="topHat"
+                  pose={{
+                    x: 360,
+                    y: 800,
+                    scale: 0.72,
+                    frame: lf,
+                    face: { eyes: 'squint', brows: 'raised', mouth: 'smirk' },
+                    rightArm: { elbow: [64, -22], hand: [104, -74], handShape: 'point' },
+                  }}
+                />
+              </g>
+            );
+          }}
+        </SceneCut>
+      </svg>
+
+      {rtxEnabled && (
+        <RtxShaderLayer
+          lights={rtxLights}
+          occluders={[]}
+          volumetric={baseTheme.rtxVolumetric * 0.72}
+          giBounce={baseTheme.rtxGiBounce * 0.62}
+          grain={baseTheme.rtxGrain * 0.5}
+          shadowDepth={0.22}
+          opacity={0.62}
+        />
+      )}
+      {rtxEnabled && (
+        <CinemaPostShaderLayer
+          lights={rtxLights}
+          wetFloorY={1180}
+          wetness={0.08}
+          painterlyShadows={0.22}
+          lensDirt={0.14}
+          grade="kodak2383"
+        />
+      )}
+      <CinemaFXLayer camZoom={1.06} particles="fireflies" particleColor="#FFD54F" particleCount={10} foregroundBokeh halation={0.16} chromaticEdge={0.08} />
+      {showWatermark && <Watermark text={watermarkText} defaultX={74} defaultY={118} opacity={0.68} />}
+      {showSubtitles && <Subtitles cues={ROCKEFELLER_SUBTITLES} y={1088} fontSize={44} />}
+    </div>
   );
 };

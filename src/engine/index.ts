@@ -8,6 +8,7 @@ export * from './palette';
 export * from './PbrMaterials';
 export * from './RtxShader';
 export * from './SceneContext';
+export * from './SceneDirector';
 export * from './Subtitles';
 export * from './themes';
 export * from './types';

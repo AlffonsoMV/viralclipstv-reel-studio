@@ -5,6 +5,7 @@ import { MillonSinHablar } from './videos/millon-sin-hablar';
 import { ElTratoDelPerro } from './videos/el-trato-del-perro';
 import { ElTrucoDeEinstein } from './videos/el-truco-de-einstein';
 import { BoilerplateTemplate } from './videos/_boilerplate-template';
+import { WardrobeShowcase } from './videos/_wardrobe-showcase';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -55,6 +56,16 @@ export const RemotionRoot: React.FC = () => {
           watermarkText: '@viralclipstv',
           rtxEnabled: true,
         }}
+      />
+
+      {/* Visual 4x4 Wardrobe Catalog (22 Outfits + 17 Hats) */}
+      <Composition
+        id="WardrobeShowcase"
+        component={WardrobeShowcase}
+        durationInFrames={1}
+        fps={30}
+        width={VIEW_W}
+        height={VIEW_H}
       />
 
       {/* Reusable Boilerplate Starter Template for creating future Reels */}

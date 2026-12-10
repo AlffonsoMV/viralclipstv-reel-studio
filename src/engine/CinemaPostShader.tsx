@@ -325,7 +325,7 @@ export const CinemaPostShaderLayer: React.FC<CinemaPostShaderProps> = ({
       gl.uniform4fv(gl.getUniformLocation(prog, 'u_lightPosRad'), lPos);
       gl.uniform4fv(gl.getUniformLocation(prog, 'u_lightColInt'), lCol);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      gl.finish();
+      gl.flush();
     }
 
     // Pass 2: Shadow-Selective Painterly Grain + Film LUT Split-Toning
@@ -342,7 +342,7 @@ export const CinemaPostShaderLayer: React.FC<CinemaPostShaderProps> = ({
       gl.uniform4fv(gl.getUniformLocation(prog, 'u_lightPosRad'), lPos);
       gl.uniform4fv(gl.getUniformLocation(prog, 'u_lightColInt'), lCol);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      gl.finish();
+      gl.flush();
     }
   }, [frame, lights, wetFloorY, wetness, painterlyShadows, lensDirt, grade]);
 
@@ -350,8 +350,8 @@ export const CinemaPostShaderLayer: React.FC<CinemaPostShaderProps> = ({
     <>
       <canvas
         ref={gradeCanvasRef}
-        width={VIEW_W / 2}
-        height={VIEW_H / 2}
+        width={VIEW_W / 4}
+        height={VIEW_H / 4}
         style={{
           position: 'absolute',
           inset: 0,
@@ -365,8 +365,8 @@ export const CinemaPostShaderLayer: React.FC<CinemaPostShaderProps> = ({
       />
       <canvas
         ref={wetCanvasRef}
-        width={VIEW_W / 2}
-        height={VIEW_H / 2}
+        width={VIEW_W / 4}
+        height={VIEW_H / 4}
         style={{
           position: 'absolute',
           inset: 0,

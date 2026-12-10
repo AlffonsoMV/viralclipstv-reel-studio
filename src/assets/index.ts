@@ -3,6 +3,7 @@ export * from './characters/Face';
 export * from './characters/Hats';
 export * from './characters/Outfits';
 export * from './characters/presets';
+export * from './characters/Wardrobe';
 export * from './animals/Dog';
 export * from './animals/Cat';
 export * from './animals/Butterfly';

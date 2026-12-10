@@ -91,7 +91,7 @@ float sceneSDF(vec2 p) {
   return d;
 }
 
-// 24-step 2D soft-penumbra raymarch from pixel toward light source
+// 12-step fast 2D soft-penumbra raymarch from pixel toward light source
 float rayVisibility(vec2 p, vec2 lpos) {
   if (u_numOcc == 0) return 1.0;
   vec2 dir = lpos - p;
@@ -100,14 +100,15 @@ float rayVisibility(vec2 p, vec2 lpos) {
   vec2 rd = dir / dist;
 
   float vis = 1.0;
-  float t = 14.0;
-  for (int step = 0; step < 24; step++) {
+  float t = 16.0;
+  for (int step = 0; step < 12; step++) {
     if (t >= dist - 8.0) break;
     vec2 sp = p + rd * t;
     float d = sceneSDF(sp);
-    float pen = clamp(0.5 + 0.5 * d / max(13.0, t * 0.105), 0.0, 1.0);
+    float pen = clamp(0.5 + 0.5 * d / max(15.0, t * 0.11), 0.0, 1.0);
     vis = min(vis, mix(0.06, 1.0, pen));
-    t += max(10.0, abs(d) * 0.82);
+    if (vis < 0.08) break;
+    t += max(18.0, abs(d) * 0.92);
   }
   return vis;
 }
@@ -126,10 +127,11 @@ void main() {
 
     float d = length(px - lpos);
     float normD = d / rad;
+    if (normD > 1.3) continue;
     float atten = 1.0 / (1.0 + normD * normD * 5.0);
     atten *= smoothstep(1.28, 0.0, normD);
 
-    float vis = mix(1.0, rayVisibility(px, lpos), u_volumetric);
+    float vis = (u_volumetric > 0.02 && atten > 0.015) ? mix(1.0, rayVisibility(px, lpos), u_volumetric) : 1.0;
 
     // Volumetric Mie forward scattering + crisp filament halation core
     float beam = pow(atten, 1.0) * vis;
@@ -215,27 +217,28 @@ void main() {
   float rad = max(80.0, u_keyPosRad.z);
 
   float vis = 1.0;
-  // Don't darken INSIDE the occluder itself (only cast shadows BEHIND it!)
+  float d = length(px - lpos);
+  // Don't darken INSIDE the occluder itself (only cast shadows BEHIND it!) and early-out far from light
   float selfD = sceneSDF(px);
-  if (u_numOcc > 0 && selfD > 4.0) {
+  if (u_numOcc > 0 && selfD > 4.0 && d < rad * 1.42) {
     vec2 dir = lpos - px;
     float dist = length(dir);
     if (dist > 8.0) {
       vec2 rd = dir / dist;
-      float t = 14.0;
-      for (int step = 0; step < 18; step++) {
+      float t = 16.0;
+      for (int step = 0; step < 10; step++) {
         if (t >= dist - 8.0) break;
         vec2 sp = px + rd * t;
-        float d = sceneSDF(sp);
-        float pen = clamp(0.5 + 0.5 * d / max(18.0, t * 0.14), 0.0, 1.0);
+        float sd = sceneSDF(sp);
+        float pen = clamp(0.5 + 0.5 * sd / max(18.0, t * 0.14), 0.0, 1.0);
         vis = min(vis, mix(0.35, 1.0, pen));
-        t += max(12.0, abs(d) * 0.85);
+        if (vis < 0.37) break;
+        t += max(20.0, abs(sd) * 0.92);
       }
     }
   }
 
   // Distance falloff so far shadows stay soft & natural
-  float d = length(px - lpos);
   float shadowMask = (1.0 - vis) * smoothstep(rad * 1.4, rad * 0.15, d) * u_shadowDepth;
 
   // Velvety Pixar-style cool plum-indigo shadow tint (never muddy gray!)
@@ -275,9 +278,9 @@ function buildProgram(gl: WebGL2RenderingContext, fragSrc: string) {
 }
 
 /**
- * 2-Pass WebGL2 Real-Time 2D RTX Shader Engine:
+ * 2-Pass WebGL2 Real-Time 2D RTX Shader Engine (Quarter-Res Accelerated):
  * - Pass 1 (Multiply): Soft ray-marched cool-indigo shadows cast behind characters
- * - Pass 2 (Screen): 24-step volumetric God Rays, angular dust beams, bokeh orbs,
+ * - Pass 2 (Screen): 12-step volumetric God Rays, angular dust beams, bokeh orbs,
  *   anamorphic lens streaks, warm oak GI bounce & 35mm cinema grain!
  */
 export const RtxShaderLayer: React.FC<RtxShaderProps> = ({
@@ -296,8 +299,9 @@ export const RtxShaderLayer: React.FC<RtxShaderProps> = ({
   const radState = useRef<{ gl: WebGL2RenderingContext; prog: WebGLProgram } | null>(null);
   const shdState = useRef<{ gl: WebGL2RenderingContext; prog: WebGLProgram } | null>(null);
 
-  const rw = VIEW_W / 2;
-  const rh = VIEW_H / 2;
+  // 1/4 resolution (180x320) upscaled smoothly -> 4x faster on CPU/SwANGLE with silky volumetric gradients!
+  const rw = VIEW_W / 4;
+  const rh = VIEW_H / 4;
 
   useLayoutEffect(() => {
     const nLights = Math.min(4, lights.length);

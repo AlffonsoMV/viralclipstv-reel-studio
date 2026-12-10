@@ -5,9 +5,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render:millon": "remotion render src/index.ts MillonSinHablar out/millon_sin_hablar.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18",
-    "render:perro": "remotion render src/index.ts ElTratoDelPerro out/el_trato_del_perro.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18",
-    "render:einstein": "remotion render src/index.ts ElTrucoDeEinstein out/el_truco_de_einstein.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18",
+    "render:millon": "remotion render src/index.ts MillonSinHablar out/millon_sin_hablar.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:perro": "remotion render src/index.ts ElTratoDelPerro out/el_trato_del_perro.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
+    "render:einstein": "remotion render src/index.ts ElTrucoDeEinstein out/el_truco_de_einstein.mp4 --concurrency=2 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=18 --image-format=jpeg --jpeg-quality=92 --x264-preset=veryfast",
     "render:all": "npm run render:millon && npm run render:perro && npm run render:einstein",
     "typecheck": "tsc --noEmit"
   },

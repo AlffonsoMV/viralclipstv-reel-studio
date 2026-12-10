@@ -62,25 +62,30 @@ export const CinemaFXLayer: React.FC<CinemaFXProps> = ({
     >
       <svg width={VIEW_W} height={VIEW_H} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}>
         <defs>
-          <filter id="fg-bokeh-blur" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="11" />
-          </filter>
-          <filter id="firefly-glow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="4.5" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <radialGradient id="bokeh-warm" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFE8A6" stopOpacity="0.65" />
+            <stop offset="55%" stopColor="#FFD88A" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#FFD88A" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="bokeh-cool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#C4E0FF" stopOpacity="0.6" />
+            <stop offset="55%" stopColor="#A8D4FF" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#A8D4FF" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="firefly-orb" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFFDF0" stopOpacity="1" />
+            <stop offset="35%" stopColor={particleColor ?? '#FFE688'} stopOpacity="0.6" />
+            <stop offset="100%" stopColor={particleColor ?? '#FFE688'} stopOpacity="0" />
+          </radialGradient>
           <radialGradient id="cinema-halation" cx="50%" cy="46%" r="62%">
             <stop offset="68%" stopColor="#FFB068" stopOpacity="0" />
             <stop offset="100%" stopColor="#FF6B4A" stopOpacity={clamp(halation * 0.14, 0, 0.22)} />
           </radialGradient>
         </defs>
 
-        {/* 1. LIVING ATMOSPHERIC PARTICLES (Delicate & natural, never cluttered) */}
+        {/* 1. LIVING ATMOSPHERIC PARTICLES (Delicate & natural, zero-blur GPU-friendly gradients) */}
         {particles === 'fireflies' && (
-          <g filter="url(#firefly-glow)">
+          <g>
             {Array.from({ length: Math.min(particleCount, 10) }).map((_, i) => {
               const bx = 55 + (detNoise(i * 19.3 + 2) * 0.5 + 0.5) * (VIEW_W - 110);
               const by = 190 + (detNoise(i * 37.1 + 7) * 0.5 + 0.5) * 520;
@@ -89,10 +94,14 @@ export const CinemaFXLayer: React.FC<CinemaFXProps> = ({
               const pulse = 0.2 + 0.8 * Math.pow(Math.sin(frame * 0.08 + i * 1.7) * 0.5 + 0.5, 2.0);
               const r = 1.6 + (i % 3) * 0.7;
               return (
-                <g key={i} opacity={pulse * 0.78}>
-                  <circle cx={px} cy={py} r={r * 2.1} fill={particleColor ?? '#FFE688'} opacity={0.26} />
-                  <circle cx={px} cy={py} r={r} fill="#FFFDF0" />
-                </g>
+                <circle
+                  key={i}
+                  cx={px}
+                  cy={py}
+                  r={r * 4.5}
+                  fill="url(#firefly-orb)"
+                  opacity={pulse * 0.82}
+                />
               );
             })}
           </g>
@@ -161,22 +170,21 @@ export const CinemaFXLayer: React.FC<CinemaFXProps> = ({
           </g>
         )}
 
-        {/* 2. WHISPER-SUBTLE EDGE FOREGROUND BOKEH (strictly outer corners, never over faces/captions!) */}
+        {/* 2. WHISPER-SUBTLE EDGE FOREGROUND BOKEH (zero-blur soft radial gradients!) */}
         {dofFactor > 0.05 && (
-          <g filter="url(#fg-bokeh-blur)" opacity={dofFactor * 0.24}>
+          <g opacity={dofFactor * 0.28}>
             {[
-              { x: 18, y: 185, r: 34, col: '#FFE8A6', sp: 0.6 },
-              { x: 702, y: 245, r: 40, col: '#A8D4FF', sp: -0.5 },
-              { x: 16, y: 1185, r: 44, col: '#FFD88A', sp: 0.5 },
-              { x: 704, y: 1200, r: 38, col: '#C4E0FF', sp: -0.6 },
+              { x: 18, y: 185, r: 52, grad: 'url(#bokeh-warm)', sp: 0.6 },
+              { x: 702, y: 245, r: 58, grad: 'url(#bokeh-cool)', sp: -0.5 },
+              { x: 16, y: 1185, r: 62, grad: 'url(#bokeh-warm)', sp: 0.5 },
+              { x: 704, y: 1200, r: 56, grad: 'url(#bokeh-cool)', sp: -0.6 },
             ].map((b, i) => (
               <circle
                 key={i}
                 cx={b.x + Math.sin(frame * 0.03 + i * 2) * 12 * b.sp}
                 cy={b.y + Math.cos(frame * 0.025 + i) * 10}
                 r={b.r}
-                fill={b.col}
-                opacity={0.36}
+                fill={b.grad}
               />
             ))}
           </g>

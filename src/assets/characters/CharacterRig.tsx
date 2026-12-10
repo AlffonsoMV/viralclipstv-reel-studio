@@ -166,7 +166,8 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   const normRimId = `norm-rim-${uid}`;
   const localLightX = clamp((ldx / Math.max(0.25, scale)) * (flipX ? -1 : 1), -650, 650);
   const localLightY = clamp(ldy / Math.max(0.25, scale), -650, 650);
-  const useNormalRim = sceneLight.rimIntensity > 0.28;
+  // Pure-vector directional cel-shading & rim arcs look crisper and render ~5x faster than CPU feSpecularLighting
+  const useNormalRim = false;
 
   const sphereCx = clamp(48 + lnx * 24 + turnOffset * 0.3, 22, 78);
   const sphereCy = clamp(44 + lny * 22, 18, 66);

@@ -339,8 +339,8 @@ export const WaterShaderLayer: React.FC<WaterShaderProps> = ({
   return (
     <canvas
       ref={canvasRef}
-      width={VIEW_W / 2}
-      height={VIEW_H / 2}
+      width={Math.round(VIEW_W / 3)}
+      height={Math.round(VIEW_H / 3)}
       style={{
         position: 'absolute',
         inset: 0,

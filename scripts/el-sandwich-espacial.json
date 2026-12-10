@@ -1,0 +1,47 @@
+{
+  "slug": "el-sandwich-espacial",
+  "title": "El Sándwich Prohibido en el Espacio",
+  "constPrefix": "SANDWICH",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+2Hz",
+  "musicMood": "space",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "En 1965, un astronauta metió un sándwich de contrabando en un cohete de la NASA... ¡y casi arruina la misión!",
+      "highlights": ["1965", "astronauta", "sándwich", "contrabando", "NASA", "arruina"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "context",
+      "text": "John Young odiaba la pasta espacial en tubo. Así que antes del despegue escondió un sándwich real de carne en su bolsillo.",
+      "highlights": ["John", "Young", "pasta", "escondió", "sándwich", "bolsillo"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "reveal",
+      "text": "Ya en órbita sobre la Tierra, se lo ofreció a su comandante: «¿Quieres un bocado?».",
+      "highlights": ["órbita", "Tierra", "comandante", "bocado"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "chaos",
+      "text": "Pero al primer mordisco ocurrió el desastre: ¡cientos de migas empezaron a flotar por toda la nave hacia los circuitos!",
+      "highlights": ["desastre", "migas", "flotar", "circuitos"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "danger",
+      "text": "En gravedad cero, una sola miga puede causar un cortocircuito mortal o entrar en los ojos del piloto. ¡Lo guardó en pánico!",
+      "highlights": ["gravedad", "cero", "cortocircuito", "mortal", "pánico"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "kicker",
+      "text": "Al aterrizar, el Congreso entero le regañó... y desde entonces la NASA usa tortillas de trigo en el espacio.",
+      "highlights": ["Congreso", "regañó", "NASA", "tortillas", "espacio"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

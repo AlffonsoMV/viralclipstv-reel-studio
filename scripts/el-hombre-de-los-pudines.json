@@ -1,0 +1,47 @@
+{
+  "slug": "el-hombre-de-los-pudines",
+  "title": "El Truco de los 12.150 Pudines",
+  "constPrefix": "PUDINES",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+2Hz",
+  "musicMood": "upbeat",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Este hombre gastó tres mil dólares en doce mil pudines de chocolate... y hackeó a una aerolínea para volar gratis.",
+      "highlights": ["tres", "mil", "doce", "pudines", "hackeó", "gratis"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "discovery",
+      "text": "En 1999, David vio una oferta absurda: diez códigos de pudín te daban mil millas de avión. ¡Y cada pudín costaba veinticinco centavos!",
+      "highlights": ["1999", "oferta", "mil", "millas", "veinticinco", "centavos"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "buying",
+      "text": "Vació todos los supermercados de su ciudad. El cajero pensó que estaba completamente loco con carritos llenos de pudín.",
+      "highlights": ["Vació", "supermercados", "loco", "pudín"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "charity",
+      "text": "Pero tenía un problema: ¡había que despegar doce mil etiquetas a mano! Así que donó todos los pudines a comedores sociales a cambio de que le ayudaran.",
+      "highlights": ["doce", "etiquetas", "donó", "comedores", "sociales"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "payoff",
+      "text": "Resultado: consiguió un millón doscientas cincuenta mil millas... ¡y además desgravó la donación en impuestos!",
+      "highlights": ["millón", "millas", "donación", "impuestos"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "kicker",
+      "text": "Voló por todo el mundo en primera clase casi gratis. ¿Quién dice que leer la letra pequeña no sirve?",
+      "highlights": ["primera", "clase", "gratis", "letra", "pequeña"],
+      "pauseAfterMs": 150
+    }
+  ]
+}

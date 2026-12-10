@@ -9,22 +9,39 @@ Programmatic, scalable 2.5D animated Reels studio built with **Remotion + React 
 | `MillonSinHablar` | *Un Millón Sin Hablar* | 71.7s (2153 frames) | `npm run render:millon` |
 | `ElTratoDelPerro` | *El Perro que Nunca Ladraba* | 30.0s (900 frames) | `npm run render:perro` |
 | `ElTrucoDeEinstein` | *El Truco de Einstein y su Chofer* | 30.0s (900 frames) | `npm run render:einstein` |
+| `ElTornilloDeDiezMil` | *El Tornillo de $10,000* (**Voiceover**) | 50.6s (1518 frames) | `npm run render:tornillo` |
+| `ElHombreDeLosPudines` | *El Truco de los 12.150 Pudines* (**Voiceover**) | 46.3s (1389 frames) | `npm run render:pudines` |
+| `ElSandwichEspacial` | *El Sándwich Prohibido en el Espacio* (**Voiceover**) | 41.7s (1252 frames) | `npm run render:sandwich` |
+| `WardrobeShowcase` | Visual 4×4 Outfit & Hat Catalog | 1 frame | — |
 | `BoilerplateTemplate` | Starter template for new Reels | 5.0s (150 frames) | — |
+
+## Neural Spanish Voiceover + Auto-Synced Subtitles Pipeline
+
+Generate broadcast-EQ'd Neural Spanish voiceover (`edge-tts`), ducked cinematic background music, exact word-level synced subtitles (`SubtitleCue[]`), and named animation `BEATS` in **one command**:
+
+```bash
+pip install edge-tts
+npm run voiceover -- scripts/el-tornillo-de-diez-mil.json
+```
+
+This automatically generates:
+- `public/videos/<slug>/audio.m4a` — Neural Spanish narration (`es-ES-AlvaroNeural` / `es-ES-ElviraNeural` / `es-MX-JorgeNeural`) with broadcast EQ/compression mixed over a ducked mood-matched soundtrack.
+- `src/videos/<slug>/subtitles.ts` — Frame-exact 2–4 word viral `SUBTITLES`, named `BEATS` (`startFrame` / `endFrame` per narrated beat so camera cuts & reactions lock to speech), and exact `DURATION`.
 
 ## Quick Start (for Developers & AI Agents)
 
 ```bash
 npm install
+pip install edge-tts
 npm run typecheck
 
 # Preview interactively in Remotion Studio
 npm run studio
 
-# Render individual videos or all 3
-npm run render:einstein
-npm run render:perro
-npm run render:millon
-npm run render:all
+# Render any video
+npm run render:tornillo
+npm run render:pudines
+npm run render:sandwich
 ```
 
 > **Render Speed Optimization (~12x faster):** `remotion.config.ts` uses `swiftshader` + `jpeg` frame capture + `veryfast` x264, while the WebGL2 RTX / CinemaPost shaders run at quarter-resolution (`180×320`) with 12-step early-out raymarching and zero-blur radial gradients in `CinemaFX` — achieving ~4+ FPS on a 2-CPU headless Linux VM with full RTX lighting!

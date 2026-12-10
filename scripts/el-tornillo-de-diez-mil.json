@@ -1,0 +1,53 @@
+{
+  "slug": "el-tornillo-de-diez-mil",
+  "title": "El Tornillo de $10,000",
+  "constPrefix": "TORNILLO",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+12%",
+  "pitch": "+2Hz",
+  "musicMood": "industrial",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Un ingeniero cobró diez mil dólares por hacer una sola raya con tiza... ¡y la empresa le pagó feliz!",
+      "highlights": ["diez", "mil", "dólares", "raya", "tiza", "feliz"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "problem",
+      "text": "La turbina gigante de la fábrica de Henry Ford se detuvo en seco. Nadie sabía arreglarla y perdían fortunas cada minuto.",
+      "highlights": ["turbina", "Henry", "Ford", "detuvo", "fortunas"],
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "arrival",
+      "text": "Llamaron al genio Charles Steinmetz. Escuchó la máquina diez segundos, sacó una tiza y marcó una pequeña equis.",
+      "highlights": ["genio", "Steinmetz", "diez", "segundos", "equis"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "fixed",
+      "text": "«Quiten exactamente dieciséis espiras aquí». Lo hicieron... ¡y la fábrica volvió a rugir al instante!",
+      "highlights": ["dieciséis", "espiras", "rugir", "instante"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "invoiceShock",
+      "text": "Al día siguiente llegó su factura: diez mil dólares. Ford, indignado, exigió un desglose por escrito.",
+      "highlights": ["factura", "diez", "mil", "indignado", "desglose"],
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "twist",
+      "text": "Steinmetz respondió: «Hacer una marca de tiza: un dólar. Saber dónde hacerla: nueve mil novecientos noventa y nueve».",
+      "highlights": ["marca", "un", "dólar", "Saber", "dónde", "nueve", "mil"],
+      "pauseAfterMs": 240
+    },
+    {
+      "id": "kicker",
+      "text": "Ford sonrió y pagó sin rechistar. Nunca cobres por tu tiempo... cobra por lo que sabes.",
+      "highlights": ["pagó", "tiempo", "sabes"],
+      "pauseAfterMs": 150
+    }
+  ]
+}
